@@ -14,17 +14,17 @@ Open [`underwritten-autonomy-demo.html`](underwritten-autonomy-demo.html) in a b
 
 | Layer | Where | Guarantee |
 |---|---|---|
-| Hard gates G1–G4 | On-chain grant (P1) / enforced in engine now | Bounds **maximum possible loss** |
-| Risk engine | Off-chain advisory to signer | Shrinks **expected loss** inside the envelope |
+| Hard gates G1–G4 | ERC-7715 grant on ERC-4337 (P1) | Bounds **maximum possible loss** — independently verifiable |
+| Risk engine + attestation | Off-chain sizing; **mandatory** EIP-712 attestation at execution | Shrinks **expected loss**; haircuts bind because the validator requires a fresh call-bound attestation (or degraded floor) |
 
 ```
 any hard gate fails            → BLOCK
 amt > ACC_tx                   → ESCALATE
 spend_24h + amt > ACC_win      → ESCALATE
-otherwise                      → AUTONOMOUS
+otherwise                      → AUTONOMOUS (+ sign attestation)
 ```
 
-Haircut bands are **frozen** in [`BANDS_FROZEN.md`](BANDS_FROZEN.md) (tag `bands-v1.0`, 2026-08-11) *before* the generator — see git history.
+Haircut bands are **frozen** in [`BANDS_FROZEN.md`](BANDS_FROZEN.md) (tag `bands-v1.0`, commit `d927759`, 2026-08-11) *before* the generator — see git history. Full write-up: [`underwritten-autonomy-PRD.md`](underwritten-autonomy-PRD.md), [`underwritten-autonomy-spec.md`](underwritten-autonomy-spec.md).
 
 ## Repo map
 
