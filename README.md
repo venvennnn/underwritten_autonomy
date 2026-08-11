@@ -1,1 +1,63 @@
-# underwritten_autonomy
+# Underwritten Autonomy
+
+**NTU InnovateX Hackathon 2026 · Track 2 — Web3 Applications, AI Agents and Real-World Use Cases**
+
+> We don't give agents static spending limits. We underwrite autonomous exposure from behaviour, then enforce it cryptographically.
+
+Authorization asks whether an agent *can* spend. Underwriting asks how much it should be trusted to spend *right now*. This repo is a Stage-1 evidence package: risk engine, frozen scorecard, simulator, evaluation, and a single-file demo.
+
+## Quick demo
+
+Open [`underwritten-autonomy-demo.html`](underwritten-autonomy-demo.html) in a browser (or GitHub Pages). Press **Play 90s path**.
+
+## Architecture
+
+| Layer | Where | Guarantee |
+|---|---|---|
+| Hard gates G1–G4 | On-chain grant (P1) / enforced in engine now | Bounds **maximum possible loss** |
+| Risk engine | Off-chain advisory to signer | Shrinks **expected loss** inside the envelope |
+
+```
+any hard gate fails            → BLOCK
+amt > ACC_tx                   → ESCALATE
+spend_24h + amt > ACC_win      → ESCALATE
+otherwise                      → AUTONOMOUS
+```
+
+Haircut bands are **frozen** in [`BANDS_FROZEN.md`](BANDS_FROZEN.md) (tag `bands-v1.0`, 2026-08-11) *before* the generator — see git history.
+
+## Repo map
+
+```
+engine/     risk engine + frozen bands
+sim/        personas × adverse processes × confounders
+eval/       leakage / containment / escalation / autonomy
+reference/  CreditTransAct feature shortlist study
+artifacts/  plots, limit table, frontier, eval JSON
+```
+
+## Reproduce evaluation
+
+```bash
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+# Optional: download CreditTransAct parquet into data/ for reference study
+PYTHONPATH=. python3 -m eval.harness
+PYTHONPATH=. python3 scripts/export_demo_data.py
+```
+
+## Headline artifacts
+
+- Per-agent underwritten limit table — `artifacts/limit_table.png`
+- Leakage-vs-escalation frontier — `artifacts/frontier.png`
+- Ablation — `artifacts/ablation.png`
+- Reference study plots — `artifacts/ref_*.png`
+
+## Disclosure
+
+See [`DISCLOSURE.md`](DISCLOSURE.md) for dataset citation (CreditTransAct CC BY 4.0), libraries, and what was built inside the hackathon window.
+
+## Stage scope
+
+- **P0 / Stage 1 (this repo):** evidence — engine, freeze, sim, eval, demo, disclosure
+- **P1 / Stage 2:** scoped-delegation grant contract, testnet loop, live injection demo
