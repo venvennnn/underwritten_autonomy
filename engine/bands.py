@@ -15,7 +15,7 @@ from typing import Sequence
 FREEZE_DATE = "2026-08-11"
 FREEZE_LABEL = "bands-v1.0"
 # Populated in BANDS_FROZEN.md at commit time; kept here as a sentinel.
-FREEZE_COMMIT = "WILL_BE_THIS_COMMIT"
+FREEZE_COMMIT = "d927759cb47e0c79b6a92183a5413169680018a9"
 
 
 @dataclass(frozen=True)

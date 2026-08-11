@@ -3,7 +3,7 @@
 **Freeze date:** 2026-08-11  
 **Label:** `bands-v1.0`  
 **Machine-readable source:** `engine/bands.py`  
-**Freeze commit:** *(this commit's SHA — see git log / tag `bands-v1.0`)*
+**Freeze commit:** `d927759cb47e0c79b6a92183a5413169680018a9`
 
 ## Sequencing (load-bearing)
 
