@@ -1,0 +1,1 @@
+"""Controls-effectiveness evaluation harness."""

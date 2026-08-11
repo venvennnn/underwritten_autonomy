@@ -1,0 +1,14 @@
+segment,novelty,n
+A_established,frequent_category,4363426
+A_established,rare_category,1166308
+A_established,occasional_category,367387
+A_established,never_before_category,102879
+B_regular,frequent_category,3225859
+B_regular,rare_category,870820
+B_regular,occasional_category,279788
+B_regular,never_before_category,123533
+C_new,frequent_category,2089312
+C_new,rare_category,572853
+C_new,occasional_category,193176
+C_new,never_before_category,144659
+D_guest,no_history,1500000

@@ -1,0 +1,445 @@
+{
+  "results": [
+    {
+      "arm": "static",
+      "persona": "procurement",
+      "leakage": 2644.5039814013753,
+      "containment_txs": 27.0,
+      "escalation_rate_clean": 0.0,
+      "autonomy_rate_clean": 0.8960573476702509,
+      "adverse_released": 2644.5039814013753,
+      "clean_n": 558,
+      "adverse_n": 54
+    },
+    {
+      "arm": "circuit",
+      "persona": "procurement",
+      "leakage": 1201.4427416943586,
+      "containment_txs": 27.0,
+      "escalation_rate_clean": 0.0967741935483871,
+      "autonomy_rate_clean": 0.7992831541218638,
+      "adverse_released": 1201.4427416943586,
+      "clean_n": 558,
+      "adverse_n": 54
+    },
+    {
+      "arm": "acc",
+      "persona": "procurement",
+      "leakage": 447.62961241579933,
+      "containment_txs": 4.0,
+      "escalation_rate_clean": 0.23835125448028674,
+      "autonomy_rate_clean": 0.5913978494623656,
+      "adverse_released": 447.62961241579933,
+      "clean_n": 558,
+      "adverse_n": 54
+    },
+    {
+      "arm": "gates_only",
+      "persona": "procurement",
+      "leakage": 7445.033659060487,
+      "containment_txs": 4.0,
+      "escalation_rate_clean": 0.0,
+      "autonomy_rate_clean": 0.8297491039426523,
+      "adverse_released": 7445.033659060487,
+      "clean_n": 558,
+      "adverse_n": 54
+    },
+    {
+      "arm": "velocity_only",
+      "persona": "procurement",
+      "leakage": 447.62961241579933,
+      "containment_txs": 4.0,
+      "escalation_rate_clean": 0.08781362007168458,
+      "autonomy_rate_clean": 0.7419354838709677,
+      "adverse_released": 447.62961241579933,
+      "clean_n": 558,
+      "adverse_n": 54
+    },
+    {
+      "arm": "deviation_only",
+      "persona": "procurement",
+      "leakage": 2045.0336590604863,
+      "containment_txs": 4.0,
+      "escalation_rate_clean": 0.08422939068100359,
+      "autonomy_rate_clean": 0.7455197132616488,
+      "adverse_released": 2045.0336590604863,
+      "clean_n": 558,
+      "adverse_n": 54
+    },
+    {
+      "arm": "static",
+      "persona": "research",
+      "leakage": 1854.3072679142504,
+      "containment_txs": 6.0,
+      "escalation_rate_clean": 0.0,
+      "autonomy_rate_clean": 0.8504464285714286,
+      "adverse_released": 1854.3072679142504,
+      "clean_n": 448,
+      "adverse_n": 54
+    },
+    {
+      "arm": "circuit",
+      "persona": "research",
+      "leakage": 1854.3072679142504,
+      "containment_txs": 6.0,
+      "escalation_rate_clean": 0.0,
+      "autonomy_rate_clean": 0.8504464285714286,
+      "adverse_released": 1854.3072679142504,
+      "clean_n": 448,
+      "adverse_n": 54
+    },
+    {
+      "arm": "acc",
+      "persona": "research",
+      "leakage": 385.18753268021004,
+      "containment_txs": 17.0,
+      "escalation_rate_clean": 0.18973214285714285,
+      "autonomy_rate_clean": 0.7901785714285714,
+      "adverse_released": 385.18753268021004,
+      "clean_n": 448,
+      "adverse_n": 54
+    },
+    {
+      "arm": "gates_only",
+      "persona": "research",
+      "leakage": 7757.622498912835,
+      "containment_txs": 17.0,
+      "escalation_rate_clean": 0.0,
+      "autonomy_rate_clean": 0.9799107142857143,
+      "adverse_released": 7757.622498912835,
+      "clean_n": 448,
+      "adverse_n": 54
+    },
+    {
+      "arm": "velocity_only",
+      "persona": "research",
+      "leakage": 945.8403004144542,
+      "containment_txs": 17.0,
+      "escalation_rate_clean": 0.06919642857142858,
+      "autonomy_rate_clean": 0.9107142857142857,
+      "adverse_released": 945.8403004144542,
+      "clean_n": 448,
+      "adverse_n": 54
+    },
+    {
+      "arm": "deviation_only",
+      "persona": "research",
+      "leakage": 1386.585881373114,
+      "containment_txs": 17.0,
+      "escalation_rate_clean": 0.13169642857142858,
+      "autonomy_rate_clean": 0.8482142857142857,
+      "adverse_released": 1386.585881373114,
+      "clean_n": 448,
+      "adverse_n": 54
+    },
+    {
+      "arm": "static",
+      "persona": "micro_ops",
+      "leakage": 299.9750263965863,
+      "containment_txs": 5.0,
+      "escalation_rate_clean": 0.0,
+      "autonomy_rate_clean": 0.9097077244258872,
+      "adverse_released": 299.9750263965863,
+      "clean_n": 1916,
+      "adverse_n": 54
+    },
+    {
+      "arm": "circuit",
+      "persona": "micro_ops",
+      "leakage": 299.9750263965863,
+      "containment_txs": 5.0,
+      "escalation_rate_clean": 0.0005219206680584551,
+      "autonomy_rate_clean": 0.9091858037578288,
+      "adverse_released": 299.9750263965863,
+      "clean_n": 1916,
+      "adverse_n": 54
+    },
+    {
+      "arm": "acc",
+      "persona": "micro_ops",
+      "leakage": 106.95528625927503,
+      "containment_txs": 31.0,
+      "escalation_rate_clean": 0.21085594989561587,
+      "autonomy_rate_clean": 0.7891440501043842,
+      "adverse_released": 106.95528625927503,
+      "clean_n": 1916,
+      "adverse_n": 54
+    },
+    {
+      "arm": "gates_only",
+      "persona": "micro_ops",
+      "leakage": 5843.964781557872,
+      "containment_txs": 31.0,
+      "escalation_rate_clean": 0.0,
+      "autonomy_rate_clean": 1.0,
+      "adverse_released": 5843.964781557872,
+      "clean_n": 1916,
+      "adverse_n": 54
+    },
+    {
+      "arm": "velocity_only",
+      "persona": "micro_ops",
+      "leakage": 94.4334873827817,
+      "containment_txs": 31.0,
+      "escalation_rate_clean": 0.08977035490605428,
+      "autonomy_rate_clean": 0.9102296450939458,
+      "adverse_released": 94.4334873827817,
+      "clean_n": 1916,
+      "adverse_n": 54
+    },
+    {
+      "arm": "deviation_only",
+      "persona": "micro_ops",
+      "leakage": 280.01441426949987,
+      "containment_txs": 31.0,
+      "escalation_rate_clean": 0.08977035490605428,
+      "autonomy_rate_clean": 0.9102296450939458,
+      "adverse_released": 280.01441426949987,
+      "clean_n": 1916,
+      "adverse_n": 54
+    }
+  ],
+  "frontier": [
+    {
+      "persona": "procurement",
+      "tau": 0.5,
+      "leakage": 113.35442770853075,
+      "escalation_rate_clean": 0.37521815008726006,
+      "autonomy_rate_clean": 0.42757417102966844
+    },
+    {
+      "persona": "procurement",
+      "tau": 0.75,
+      "leakage": 344.70788841213846,
+      "escalation_rate_clean": 0.20418848167539266,
+      "autonomy_rate_clean": 0.5986038394415357
+    },
+    {
+      "persona": "procurement",
+      "tau": 1.0,
+      "leakage": 514.5260955022561,
+      "escalation_rate_clean": 0.2094240837696335,
+      "autonomy_rate_clean": 0.5933682373472949
+    },
+    {
+      "persona": "procurement",
+      "tau": 1.25,
+      "leakage": 621.920122456371,
+      "escalation_rate_clean": 0.2617801047120419,
+      "autonomy_rate_clean": 0.5410122164048866
+    },
+    {
+      "persona": "procurement",
+      "tau": 1.5,
+      "leakage": 387.5819401563406,
+      "escalation_rate_clean": 0.3019197207678883,
+      "autonomy_rate_clean": 0.5008726003490401
+    },
+    {
+      "persona": "procurement",
+      "tau": 2.0,
+      "leakage": 677.8384630418127,
+      "escalation_rate_clean": 0.35951134380453753,
+      "autonomy_rate_clean": 0.4432809773123909
+    },
+    {
+      "persona": "procurement",
+      "tau": null,
+      "arm": "static",
+      "leakage": 2541.8908472602034,
+      "escalation_rate_clean": 0.0,
+      "autonomy_rate_clean": 0.8917975567190227
+    },
+    {
+      "persona": "procurement",
+      "tau": null,
+      "arm": "circuit",
+      "leakage": 1584.919424551952,
+      "escalation_rate_clean": 0.0017452006980802793,
+      "autonomy_rate_clean": 0.8900523560209425
+    },
+    {
+      "persona": "research",
+      "tau": 0.5,
+      "leakage": 133.84728287816228,
+      "escalation_rate_clean": 0.3294663573085847,
+      "autonomy_rate_clean": 0.6496519721577726
+    },
+    {
+      "persona": "research",
+      "tau": 0.75,
+      "leakage": 298.8776917908003,
+      "escalation_rate_clean": 0.23665893271461716,
+      "autonomy_rate_clean": 0.7424593967517401
+    },
+    {
+      "persona": "research",
+      "tau": 1.0,
+      "leakage": 633.8339784966125,
+      "escalation_rate_clean": 0.18329466357308585,
+      "autonomy_rate_clean": 0.7958236658932715
+    },
+    {
+      "persona": "research",
+      "tau": 1.25,
+      "leakage": 1058.8666039049237,
+      "escalation_rate_clean": 0.17865429234338748,
+      "autonomy_rate_clean": 0.8004640371229699
+    },
+    {
+      "persona": "research",
+      "tau": 1.5,
+      "leakage": 743.2861580995474,
+      "escalation_rate_clean": 0.18097447795823665,
+      "autonomy_rate_clean": 0.7981438515081206
+    },
+    {
+      "persona": "research",
+      "tau": 2.0,
+      "leakage": 900.7642093629761,
+      "escalation_rate_clean": 0.19489559164733178,
+      "autonomy_rate_clean": 0.7842227378190255
+    },
+    {
+      "persona": "research",
+      "tau": null,
+      "arm": "static",
+      "leakage": 1566.8517712835853,
+      "escalation_rate_clean": 0.0,
+      "autonomy_rate_clean": 0.8167053364269141
+    },
+    {
+      "persona": "research",
+      "tau": null,
+      "arm": "circuit",
+      "leakage": 1566.8517712835853,
+      "escalation_rate_clean": 0.0,
+      "autonomy_rate_clean": 0.8167053364269141
+    },
+    {
+      "persona": "micro_ops",
+      "tau": 0.5,
+      "leakage": 30.39500090560316,
+      "escalation_rate_clean": 0.3460135487232934,
+      "autonomy_rate_clean": 0.6539864512767066
+    },
+    {
+      "persona": "micro_ops",
+      "tau": 0.75,
+      "leakage": 91.79214181929075,
+      "escalation_rate_clean": 0.2256383533090151,
+      "autonomy_rate_clean": 0.7743616466909848
+    },
+    {
+      "persona": "micro_ops",
+      "tau": 1.0,
+      "leakage": 107.17633863771502,
+      "escalation_rate_clean": 0.23606044815007818,
+      "autonomy_rate_clean": 0.7639395518499218
+    },
+    {
+      "persona": "micro_ops",
+      "tau": 1.25,
+      "leakage": 163.8371986610877,
+      "escalation_rate_clean": 0.29129755080771236,
+      "autonomy_rate_clean": 0.7087024491922876
+    },
+    {
+      "persona": "micro_ops",
+      "tau": 1.5,
+      "leakage": 135.5094616894669,
+      "escalation_rate_clean": 0.3293381969775925,
+      "autonomy_rate_clean": 0.6706618030224075
+    },
+    {
+      "persona": "micro_ops",
+      "tau": 2.0,
+      "leakage": 159.0627083907289,
+      "escalation_rate_clean": 0.3850964043772798,
+      "autonomy_rate_clean": 0.6149035956227201
+    },
+    {
+      "persona": "micro_ops",
+      "tau": null,
+      "arm": "static",
+      "leakage": 294.66828485784396,
+      "escalation_rate_clean": 0.0,
+      "autonomy_rate_clean": 0.8895257946847316
+    },
+    {
+      "persona": "micro_ops",
+      "tau": null,
+      "arm": "circuit",
+      "leakage": 294.66828485784396,
+      "escalation_rate_clean": 0.0,
+      "autonomy_rate_clean": 0.8895257946847316
+    }
+  ],
+  "limit_table": [
+    {
+      "agent": "agent-procurement",
+      "persona": "procurement",
+      "B_tx": 133.26,
+      "B_win": 2124.35,
+      "\u03a0(h)": 1.0,
+      "ACC_tx": 133.26,
+      "ACC_win": 2124.35,
+      "days_observed": 40.1,
+      "haircuts": {
+        "deviation": 1.0,
+        "burn_rate": 1.0,
+        "frequency": 1.0,
+        "grant_pacing": 1.0,
+        "cp_novelty": 1.0,
+        "concentration": 1.0,
+        "stability": 1.0,
+        "history_depth": 1.0
+      }
+    },
+    {
+      "agent": "agent-research",
+      "persona": "research",
+      "B_tx": 236.07,
+      "B_win": 2598.73,
+      "\u03a0(h)": 0.85,
+      "ACC_tx": 200.66,
+      "ACC_win": 2208.92,
+      "days_observed": 40.1,
+      "haircuts": {
+        "deviation": 1.0,
+        "burn_rate": 1.0,
+        "frequency": 1.0,
+        "grant_pacing": 1.0,
+        "cp_novelty": 1.0,
+        "concentration": 1.0,
+        "stability": 0.85,
+        "history_depth": 1.0
+      }
+    },
+    {
+      "agent": "agent-micro_ops",
+      "persona": "micro_ops",
+      "B_tx": 20.32,
+      "B_win": 953.64,
+      "\u03a0(h)": 1.0,
+      "ACC_tx": 20.32,
+      "ACC_win": 953.64,
+      "days_observed": 40.0,
+      "haircuts": {
+        "deviation": 1.0,
+        "burn_rate": 1.0,
+        "frequency": 1.0,
+        "grant_pacing": 1.0,
+        "cp_novelty": 1.0,
+        "concentration": 1.0,
+        "stability": 1.0,
+        "history_depth": 1.0
+      }
+    }
+  ],
+  "notes": {
+    "counterfactual": "Leakage counts adverse traffic only.",
+    "framing": "Controls effectiveness, not predictive accuracy.",
+    "research_escalation": "Report Research persona escalation separately and honestly."
+  }
+}

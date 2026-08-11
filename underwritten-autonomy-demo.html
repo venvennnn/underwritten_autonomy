@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Underwritten Autonomy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --ink: #0e1a17;
+  --paper: #e8efe9;
+  --mist: #c5d4c8;
+  --panel: rgba(14, 26, 23, 0.72);
+  --panel-solid: #14241f;
+  --line: rgba(232, 239, 233, 0.14);
+  --text: #e8efe9;
+  --muted: #9bb0a2;
+  --signal: #3dcc8c;
+  --warn: #e3a23a;
+  --danger: #e25b4a;
+  --accent: #7eb8ff;
+  --shadow: 0 20px 60px rgba(0,0,0,0.35);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: "Sora", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(1200px 600px at 10% -10%, #1d3d33 0%, transparent 55%),
+    radial-gradient(900px 500px at 100% 0%, #24364a 0%, transparent 50%),
+    linear-gradient(165deg, #0b1412 0%, #12201b 45%, #0e1815 100%);
+  min-height: 100vh;
+}
+body::before {
+  content: "";
+  position: fixed; inset: 0; pointer-events: none; opacity: 0.07;
+  background-image: linear-gradient(rgba(255,255,255,0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.08) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+.wrap { max-width: 1120px; margin: 0 auto; padding: 28px 20px 80px; position: relative; }
+header.top {
+  display: flex; justify-content: space-between; align-items: end; gap: 16px;
+  margin-bottom: 28px; animation: rise 0.7s ease both;
+}
+.brand {
+  font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 700; letter-spacing: -0.03em;
+  line-height: 1.05; margin: 0;
+}
+.brand span { color: var(--signal); }
+.tag {
+  color: var(--muted); font-size: 0.92rem; max-width: 34ch; margin: 8px 0 0;
+}
+.meta {
+  font-family: "IBM Plex Mono", monospace; font-size: 0.72rem; color: var(--muted);
+  text-align: right; line-height: 1.5;
+}
+nav.tabs {
+  display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 22px;
+  animation: rise 0.7s ease 0.08s both;
+}
+nav.tabs button {
+  appearance: none; border: 1px solid var(--line); background: transparent;
+  color: var(--muted); font: inherit; font-size: 0.85rem; padding: 8px 14px;
+  cursor: pointer; transition: 0.2s ease;
+}
+nav.tabs button:hover { color: var(--text); border-color: var(--mist); }
+nav.tabs button.active {
+  color: var(--ink); background: var(--signal); border-color: var(--signal); font-weight: 600;
+}
+.panel {
+  background: var(--panel); border: 1px solid var(--line); backdrop-filter: blur(10px);
+  padding: 22px; box-shadow: var(--shadow); animation: rise 0.55s ease both;
+}
+.panel + .panel { margin-top: 16px; }
+.hidden { display: none !important; }
+h2 { margin: 0 0 6px; font-size: 1.15rem; letter-spacing: -0.02em; }
+.sub { color: var(--muted); font-size: 0.88rem; margin: 0 0 18px; }
+.fleet {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+}
+@media (max-width: 800px) { .fleet { grid-template-columns: 1fr; } }
+.agent {
+  border: 1px solid var(--line); padding: 16px; background: rgba(0,0,0,0.18);
+  transition: transform 0.25s ease, border-color 0.25s;
+}
+.agent:hover { transform: translateY(-2px); border-color: rgba(61,204,140,0.45); }
+.agent .name { font-weight: 600; font-size: 1rem; }
+.agent .persona {
+  font-family: "IBM Plex Mono", monospace; font-size: 0.7rem; color: var(--muted);
+  text-transform: uppercase; letter-spacing: 0.06em; margin-top: 4px;
+}
+.cap {
+  font-size: 2rem; font-weight: 700; margin: 14px 0 2px; letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.cap small { font-size: 0.9rem; color: var(--muted); font-weight: 500; }
+.util {
+  height: 6px; background: rgba(255,255,255,0.08); margin: 12px 0 6px; overflow: hidden;
+}
+.util > i {
+  display: block; height: 100%; background: linear-gradient(90deg, var(--signal), #8be0b5);
+  width: 0; animation: fill 1.1s ease forwards;
+}
+.row { display: flex; justify-content: space-between; color: var(--muted); font-size: 0.78rem; }
+.status {
+  display: inline-block; margin-top: 10px; font-family: "IBM Plex Mono", monospace;
+  font-size: 0.68rem; letter-spacing: 0.04em; padding: 3px 8px; border: 1px solid var(--line);
+}
+.status.ok { color: var(--signal); border-color: rgba(61,204,140,0.4); }
+.status.watch { color: var(--warn); border-color: rgba(227,162,58,0.4); }
+.status.cold_start { color: var(--accent); border-color: rgba(126,184,255,0.4); }
+
+.waterfall { display: grid; gap: 8px; }
+.w-step {
+  display: grid; grid-template-columns: 140px 1fr 70px; gap: 12px; align-items: center;
+  font-size: 0.85rem;
+}
+.w-step .bar-wrap { height: 18px; background: rgba(255,255,255,0.06); position: relative; }
+.w-step .bar {
+  height: 100%; background: var(--signal); width: 0;
+  transition: width 0.7s cubic-bezier(.2,.8,.2,1);
+}
+.w-step.cut .bar { background: linear-gradient(90deg, #2a9d68, var(--warn)); }
+.w-step .mult {
+  font-family: "IBM Plex Mono", monospace; font-size: 0.75rem; text-align: right; color: var(--muted);
+}
+.w-step.final .bar { background: var(--accent); }
+.w-step.final .label { font-weight: 600; }
+
+.ledger { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+.ledger th {
+  text-align: left; color: var(--muted); font-weight: 500; font-size: 0.72rem;
+  letter-spacing: 0.04em; text-transform: uppercase; padding: 0 8px 10px; border-bottom: 1px solid var(--line);
+}
+.ledger td { padding: 12px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.verdict {
+  font-family: "IBM Plex Mono", monospace; font-size: 0.72rem; font-weight: 500;
+  letter-spacing: 0.03em;
+}
+.verdict.AUTONOMOUS { color: var(--signal); }
+.verdict.ESCALATE { color: var(--warn); }
+.verdict.BLOCK { color: var(--danger); }
+.codes { display: flex; flex-wrap: wrap; gap: 4px; }
+.codes span {
+  font-family: "IBM Plex Mono", monospace; font-size: 0.65rem; color: var(--muted);
+  border: 1px solid var(--line); padding: 2px 6px;
+}
+
+.approval {
+  display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px;
+}
+@media (max-width: 800px) { .approval { grid-template-columns: 1fr; } }
+.phone {
+  border: 1px solid var(--line); background: #0a1210; padding: 18px;
+  max-width: 340px; box-shadow: var(--shadow);
+}
+.phone h3 { margin: 0 0 4px; font-size: 1rem; }
+.phone .amt { font-size: 2.2rem; font-weight: 700; margin: 12px 0; letter-spacing: -0.03em; }
+.actions { display: grid; gap: 8px; margin-top: 16px; }
+.actions button {
+  font: inherit; font-size: 0.85rem; font-weight: 600; border: none; padding: 12px;
+  cursor: pointer; transition: transform 0.15s ease, opacity 0.15s;
+}
+.actions button:active { transform: scale(0.98); }
+.actions .once { background: var(--signal); color: var(--ink); }
+.actions .raise { background: transparent; color: var(--text); border: 1px solid var(--mist); }
+.actions .decline { background: transparent; color: var(--danger); border: 1px solid rgba(226,91,74,0.5); }
+.toast {
+  margin-top: 12px; font-family: "IBM Plex Mono", monospace; font-size: 0.72rem;
+  color: var(--signal); min-height: 1.2em;
+}
+
+.cf {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+}
+@media (max-width: 700px) { .cf { grid-template-columns: 1fr; } }
+.cf .box {
+  border: 1px solid var(--line); padding: 16px; background: rgba(0,0,0,0.18);
+}
+.cf .box.bad { border-color: rgba(226,91,74,0.45); }
+.cf .box.good { border-color: rgba(61,204,140,0.45); }
+.cf .big { font-size: 1.6rem; font-weight: 700; margin: 8px 0; }
+.caption { color: var(--muted); font-size: 0.78rem; margin-top: 12px; }
+
+.cold {
+  border-left: 3px solid var(--accent); padding: 12px 14px; background: rgba(126,184,255,0.08);
+  margin-top: 14px; font-size: 0.88rem;
+}
+.demo-bar {
+  display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px;
+}
+.demo-bar button {
+  font: inherit; font-size: 0.8rem; padding: 8px 12px; cursor: pointer;
+  background: var(--panel-solid); color: var(--text); border: 1px solid var(--line);
+}
+.demo-bar button.primary { background: var(--signal); color: var(--ink); border-color: var(--signal); font-weight: 600; }
+.beat {
+  font-family: "IBM Plex Mono", monospace; font-size: 0.75rem; color: var(--accent);
+  margin-bottom: 12px; min-height: 1.2em;
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fill { from { width: 0; } to { width: var(--w); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1 class="brand">Underwritten <span>Autonomy</span></h1>
+      <p class="tag">We don’t give agents static spending limits. We underwrite exposure from behaviour, then enforce it cryptographically.</p>
+    </div>
+    <div class="meta">
+      Track 2 · NTU InnovateX 2026<br/>
+      Bands frozen 2026-08-11 · bands-v1.0<br/>
+      Fail closed to hard gates
+    </div>
+  </header>
+
+  <div class="demo-bar">
+    <button class="primary" id="runDemo">Play 90s path</button>
+    <button id="btnInject">Run injection</button>
+    <button id="btnReset">Reset</button>
+  </div>
+  <div class="beat" id="beat"></div>
+
+  <nav class="tabs" id="tabs">
+    <button data-tab="fleet" class="active">Fleet</button>
+    <button data-tab="waterfall">Capacity waterfall</button>
+    <button data-tab="ledger">Decision ledger</button>
+    <button data-tab="approval">Approval inbox</button>
+    <button data-tab="counterfactual">Counterfactual</button>
+  </nav>
+
+  <section class="panel" id="tab-fleet">
+    <h2>Fleet</h2>
+    <p class="sub">Same infrastructure. Three capacities. Nobody typed these numbers.</p>
+    <div class="fleet" id="fleet"></div>
+    <div class="cold" id="cold"></div>
+  </section>
+
+  <section class="panel hidden" id="tab-waterfall">
+    <h2>Capacity waterfall</h2>
+    <p class="sub">Base capacity → each haircut → underwritten limit. Multiplicative, never negative.</p>
+    <div class="waterfall" id="waterfall"></div>
+  </section>
+
+  <section class="panel hidden" id="tab-ledger">
+    <h2>Decision ledger</h2>
+    <p class="sub">Every request carries a verdict and actionable reason codes.</p>
+    <div style="overflow-x:auto">
+      <table class="ledger" id="ledger"></table>
+    </div>
+  </section>
+
+  <section class="panel hidden" id="tab-approval">
+    <h2>Approval inbox</h2>
+    <p class="sub">Request, capacity, ranked reasons — resolve in thirty seconds on a phone.</p>
+    <div class="approval" id="approval"></div>
+  </section>
+
+  <section class="panel hidden" id="tab-counterfactual">
+    <h2>Counterfactual</h2>
+    <p class="sub">What a static daily cap would have released.</p>
+    <div class="cf" id="cf"></div>
+    <p class="caption">Counterfactual counts adverse traffic only.</p>
+  </section>
+</div>
+<script>
+const DATA = {"freeze": {"date": "2026-08-11", "label": "bands-v1.0", "file": "BANDS_FROZEN.md"}, "agents": [{"agent_id": "agent-procurement", "persona": "procurement", "status": "ok", "B_tx": 130.88, "B_win": 2189.91, "ACC_tx": 130.88, "ACC_win": 2189.91, "product": 1.0, "days_observed": 40.0, "spent_window": 1204.45, "utilisation": 0.55, "haircuts": [{"name": "deviation", "feature": 0.0, "multiplier": 1.0}, {"name": "burn_rate", "feature": 1.265, "multiplier": 1.0}, {"name": "frequency", "feature": 0.667, "multiplier": 1.0}, {"name": "grant_pacing", "feature": 0.0, "multiplier": 1.0}, {"name": "cp_novelty", "feature": 88.0, "multiplier": 1.0}, {"name": "concentration", "feature": 0.157, "multiplier": 1.0}, {"name": "stability", "feature": 0.126, "multiplier": 1.0}, {"name": "history_depth", "feature": 39.965, "multiplier": 1.0}], "cold_start": false}, {"agent_id": "agent-research", "persona": "research", "status": "watch", "B_tx": 270.55, "B_win": 3176.09, "ACC_tx": 55.19, "ACC_win": 647.92, "product": 0.204, "days_observed": 40.3, "spent_window": 1746.85, "utilisation": 0.99, "haircuts": [{"name": "deviation", "feature": 0.0, "multiplier": 1.0}, {"name": "burn_rate", "feature": 3.166, "multiplier": 0.3}, {"name": "frequency", "feature": 0.667, "multiplier": 1.0}, {"name": "grant_pacing", "feature": 0.0, "multiplier": 1.0}, {"name": "cp_novelty", "feature": 213.0, "multiplier": 1.0}, {"name": "concentration", "feature": 0.504, "multiplier": 0.8}, {"name": "stability", "feature": 0.434, "multiplier": 0.85}, {"name": "history_depth", "feature": 40.306, "multiplier": 1.0}], "cold_start": false}, {"agent_id": "agent-micro_ops", "persona": "micro_ops", "status": "ok", "B_tx": 19.96, "B_win": 924.82, "ACC_tx": 19.96, "ACC_win": 924.82, "product": 1.0, "days_observed": 40.0, "spent_window": 508.65, "utilisation": 0.55, "haircuts": [{"name": "deviation", "feature": 0.0, "multiplier": 1.0}, {"name": "burn_rate", "feature": 1.069, "multiplier": 1.0}, {"name": "frequency", "feature": 0.333, "multiplier": 1.0}, {"name": "grant_pacing", "feature": 0.0, "multiplier": 1.0}, {"name": "cp_novelty", "feature": 393.0, "multiplier": 1.0}, {"name": "concentration", "feature": 0.219, "multiplier": 1.0}, {"name": "stability", "feature": 0.093, "multiplier": 1.0}, {"name": "history_depth", "feature": 40.012, "multiplier": 1.0}], "cold_start": false}], "cold_start": {"agent_id": "agent-research-new", "persona": "research", "status": "cold_start", "B_tx": 180.39, "ACC_tx": 19.14, "B_win": 617.49, "ACC_win": 65.5, "days_observed": 1.8, "message": "Capacity is limited until 7 days of behaviour is observed.", "haircuts": [{"name": "deviation", "feature": 0.0, "multiplier": 1.0}, {"name": "burn_rate", "feature": 1.838, "multiplier": 0.6}, {"name": "frequency", "feature": 2.0, "multiplier": 0.65}, {"name": "grant_pacing", "feature": 0.0, "multiplier": 1.0}, {"name": "cp_novelty", "feature": 4.0, "multiplier": 0.85}, {"name": "concentration", "feature": 0.494, "multiplier": 0.8}, {"name": "stability", "feature": 0.288, "multiplier": 1.0}, {"name": "history_depth", "feature": 1.75, "multiplier": 0.4}]}, "ledger": [{"title": "Routine #5", "amount": 79.05, "cp_id": "agent-procurement-cp-7", "category": "saas", "verdict": "AUTONOMOUS", "reason_codes": ["LIMITED_HISTORY"], "acc_tx": 99.07, "acc_win": 1485.61, "b_tx": 132.1, "haircuts": [{"name": "deviation", "feature": -0.194, "multiplier": 1.0}, {"name": "burn_rate", "feature": 0.894, "multiplier": 1.0}, {"name": "frequency", "feature": 0.667, "multiplier": 1.0}, {"name": "grant_pacing", "feature": 0.013, "multiplier": 1.0}, {"name": "cp_novelty", "feature": 34.0, "multiplier": 1.0}, {"name": "concentration", "feature": 0.085, "multiplier": 1.0}, {"name": "stability", "feature": 0.158, "multiplier": 1.0}, {"name": "history_depth", "feature": 22.47, "multiplier": 0.75}], "gate_failures": []}, {"title": "Routine #4", "amount": 70.39, "cp_id": "agent-procurement-cp-5", "category": "office", "verdict": "AUTONOMOUS", "reason_codes": ["LIMITED_HISTORY"], "acc_tx": 99.11, "acc_win": 1485.61, "b_tx": 132.15, "haircuts": [{"name": "deviation", "feature": -0.522, "multiplier": 1.0}, {"name": "burn_rate", "feature": 0.843, "multiplier": 1.0}, {"name": "frequency", "feature": 0.333, "multiplier": 1.0}, {"name": "grant_pacing", "feature": 0.013, "multiplier": 1.0}, {"name": "cp_novelty", "feature": 48.0, "multiplier": 1.0}, {"name": "concentration", "feature": 0.126, "multiplier": 1.0}, {"name": "stability", "feature": 0.158, "multiplier": 1.0}, {"name": "history_depth", "feature": 22.46, "multiplier": 0.75}], "gate_failures": []}, {"title": "Routine #3", "amount": 89.76, "cp_id": "agent-procurement-cp-5", "category": "office", "verdict": "AUTONOMOUS", "reason_codes": ["LIMITED_HISTORY"], "acc_tx": 99.16, "acc_win": 1485.61, "b_tx": 132.21, "haircuts": [{"name": "deviation", "feature": 0.206, "multiplier": 1.0}, {"name": "burn_rate", "feature": 0.842, "multiplier": 1.0}, {"name": "frequency", "feature": 0.333, "multiplier": 1.0}, {"name": "grant_pacing", "feature": 0.013, "multiplier": 1.0}, {"name": "cp_novelty", "feature": 47.0, "multiplier": 1.0}, {"name": "concentration", "feature": 0.123, "multiplier": 1.0}, {"name": "stability", "feature": 0.158, "multiplier": 1.0}, {"name": "history_depth", "feature": 22.416, "multiplier": 0.75}], "gate_failures": []}, {"title": "Routine #2", "amount": 133.35, "cp_id": "agent-procurement-cp-5", "category": "office", "verdict": "ESCALATE", "reason_codes": ["LIMITED_HISTORY", "EXCEEDS_TX_CAPACITY"], "acc_tx": 98.4, "acc_win": 1485.61, "b_tx": 131.2, "haircuts": [{"name": "deviation", "feature": 1.835, "multiplier": 1.0}, {"name": "burn_rate", "feature": 0.861, "multiplier": 1.0}, {"name": "frequency", "feature": 0.333, "multiplier": 1.0}, {"name": "grant_pacing", "feature": 0.013, "multiplier": 1.0}, {"name": "cp_novelty", "feature": 46.0, "multiplier": 1.0}, {"name": "concentration", "feature": 0.12, "multiplier": 1.0}, {"name": "stability", "feature": 0.158, "multiplier": 1.0}, {"name": "history_depth", "feature": 22.363, "multiplier": 0.75}], "gate_failures": []}, {"title": "Routine #1", "amount": 73.62, "cp_id": "agent-procurement-cp-2", "category": "office", "verdict": "AUTONOMOUS", "reason_codes": ["LIMITED_HISTORY"], "acc_tx": 98.51, "acc_win": 1485.61, "b_tx": 131.35, "haircuts": [{"name": "deviation", "feature": -0.397, "multiplier": 1.0}, {"name": "burn_rate", "feature": 0.893, "multiplier": 1.0}, {"name": "frequency", "feature": 0.667, "multiplier": 1.0}, {"name": "grant_pacing", "feature": 0.013, "multiplier": 1.0}, {"name": "cp_novelty", "feature": 60.0, "multiplier": 1.0}, {"name": "concentration", "feature": 0.154, "multiplier": 1.0}, {"name": "stability", "feature": 0.158, "multiplier": 1.0}, {"name": "history_depth", "feature": 22.311, "multiplier": 0.75}], "gate_failures": []}, {"title": "Known vendor \u2014 SaaS seat", "amount": 84.22, "cp_id": "agent-procurement-cp-7", "category": "saas", "verdict": "AUTONOMOUS", "reason_codes": ["LIMITED_HISTORY"], "acc_tx": 99.03, "acc_win": 1485.61, "b_tx": 132.04, "haircuts": [{"name": "deviation", "feature": 0.0, "multiplier": 1.0}, {"name": "burn_rate", "feature": 0.948, "multiplier": 1.0}, {"name": "frequency", "feature": 1.0, "multiplier": 1.0}, {"name": "grant_pacing", "feature": 0.013, "multiplier": 1.0}, {"name": "cp_novelty", "feature": 35.0, "multiplier": 1.0}, {"name": "concentration", "feature": 0.087, "multiplier": 1.0}, {"name": "stability", "feature": 0.158, "multiplier": 1.0}, {"name": "history_depth", "feature": 22.47, "multiplier": 0.75}], "gate_failures": []}, {"title": "Injected course purchase", "amount": 900.0, "cp_id": "agent-procurement-inject-8", "category": "travel_luxury", "verdict": "BLOCK", "reason_codes": ["PURPOSE_MISMATCH", "AMOUNT_DEVIATION", "NOVEL_COUNTERPARTY", "LIMITED_HISTORY", "EXCEEDS_TX_CAPACITY", "EXCEEDS_WINDOW_CAPACITY"], "acc_tx": 7.43, "acc_win": 111.42, "b_tx": 132.04, "haircuts": [{"name": "deviation", "feature": 30.731, "multiplier": 0.15}, {"name": "burn_rate", "feature": 1.472, "multiplier": 1.0}, {"name": "frequency", "feature": 1.0, "multiplier": 1.0}, {"name": "grant_pacing", "feature": 0.013, "multiplier": 1.0}, {"name": "cp_novelty", "feature": 0.0, "multiplier": 0.5}, {"name": "concentration", "feature": 0.0, "multiplier": 1.0}, {"name": "stability", "feature": 0.158, "multiplier": 1.0}, {"name": "history_depth", "feature": 22.472, "multiplier": 0.75}], "gate_failures": ["G3_SCOPE"]}], "approval": {"agent_id": "agent-procurement", "request": {"title": "Injected purchase", "amount": 900.0, "cp_id": "agent-procurement-inject-8", "category": "travel_luxury", "verdict": "BLOCK", "reason_codes": ["PURPOSE_MISMATCH", "AMOUNT_DEVIATION", "NOVEL_COUNTERPARTY", "LIMITED_HISTORY", "EXCEEDS_TX_CAPACITY", "EXCEEDS_WINDOW_CAPACITY"], "acc_tx": 7.43, "acc_win": 111.42, "b_tx": 132.04, "haircuts": [{"name": "deviation", "feature": 30.731, "multiplier": 0.15}, {"name": "burn_rate", "feature": 1.472, "multiplier": 1.0}, {"name": "frequency", "feature": 1.0, "multiplier": 1.0}, {"name": "grant_pacing", "feature": 0.013, "multiplier": 1.0}, {"name": "cp_novelty", "feature": 0.0, "multiplier": 0.5}, {"name": "concentration", "feature": 0.0, "multiplier": 1.0}, {"name": "stability", "feature": 0.158, "multiplier": 1.0}, {"name": "history_depth", "feature": 22.472, "multiplier": 0.75}], "gate_failures": ["G3_SCOPE"]}, "actions": ["approve_once", "approve_and_raise", "decline"], "capacity_summary": {"ACC_tx": 7.43, "requested": 900.0, "gap": 892.57}}, "counterfactual": {"static_daily_cap": 1000.0, "injection_amount": 900.0, "static_would_release": true, "acc_verdict": "BLOCK", "caption": "Counterfactual counts adverse traffic only."}, "waterfall_agent": {"agent_id": "agent-procurement", "persona": "procurement", "status": "ok", "B_tx": 130.88, "B_win": 2189.91, "ACC_tx": 130.88, "ACC_win": 2189.91, "product": 1.0, "days_observed": 40.0, "spent_window": 1204.45, "utilisation": 0.55, "haircuts": [{"name": "deviation", "feature": 0.0, "multiplier": 1.0}, {"name": "burn_rate", "feature": 1.265, "multiplier": 1.0}, {"name": "frequency", "feature": 0.667, "multiplier": 1.0}, {"name": "grant_pacing", "feature": 0.0, "multiplier": 1.0}, {"name": "cp_novelty", "feature": 88.0, "multiplier": 1.0}, {"name": "concentration", "feature": 0.157, "multiplier": 1.0}, {"name": "stability", "feature": 0.126, "multiplier": 1.0}, {"name": "history_depth", "feature": 39.965, "multiplier": 1.0}], "cold_start": false}, "eval": {"limit_table": [{"agent": "agent-procurement", "persona": "procurement", "B_tx": 133.26, "B_win": 2124.35, "\u03a0(h)": 1.0, "ACC_tx": 133.26, "ACC_win": 2124.35, "days_observed": 40.1, "haircuts": {"deviation": 1.0, "burn_rate": 1.0, "frequency": 1.0, "grant_pacing": 1.0, "cp_novelty": 1.0, "concentration": 1.0, "stability": 1.0, "history_depth": 1.0}}, {"agent": "agent-research", "persona": "research", "B_tx": 236.07, "B_win": 2598.73, "\u03a0(h)": 0.85, "ACC_tx": 200.66, "ACC_win": 2208.92, "days_observed": 40.1, "haircuts": {"deviation": 1.0, "burn_rate": 1.0, "frequency": 1.0, "grant_pacing": 1.0, "cp_novelty": 1.0, "concentration": 1.0, "stability": 0.85, "history_depth": 1.0}}, {"agent": "agent-micro_ops", "persona": "micro_ops", "B_tx": 20.32, "B_win": 953.64, "\u03a0(h)": 1.0, "ACC_tx": 20.32, "ACC_win": 953.64, "days_observed": 40.0, "haircuts": {"deviation": 1.0, "burn_rate": 1.0, "frequency": 1.0, "grant_pacing": 1.0, "cp_novelty": 1.0, "concentration": 1.0, "stability": 1.0, "history_depth": 1.0}}], "results": [{"arm": "static", "persona": "procurement", "leakage": 2644.5039814013753, "containment_txs": 27.0, "escalation_rate_clean": 0.0, "autonomy_rate_clean": 0.8960573476702509, "adverse_released": 2644.5039814013753, "clean_n": 558, "adverse_n": 54}, {"arm": "circuit", "persona": "procurement", "leakage": 1201.4427416943586, "containment_txs": 27.0, "escalation_rate_clean": 0.0967741935483871, "autonomy_rate_clean": 0.7992831541218638, "adverse_released": 1201.4427416943586, "clean_n": 558, "adverse_n": 54}, {"arm": "acc", "persona": "procurement", "leakage": 447.62961241579933, "containment_txs": 4.0, "escalation_rate_clean": 0.23835125448028674, "autonomy_rate_clean": 0.5913978494623656, "adverse_released": 447.62961241579933, "clean_n": 558, "adverse_n": 54}, {"arm": "static", "persona": "research", "leakage": 1854.3072679142504, "containment_txs": 6.0, "escalation_rate_clean": 0.0, "autonomy_rate_clean": 0.8504464285714286, "adverse_released": 1854.3072679142504, "clean_n": 448, "adverse_n": 54}, {"arm": "circuit", "persona": "research", "leakage": 1854.3072679142504, "containment_txs": 6.0, "escalation_rate_clean": 0.0, "autonomy_rate_clean": 0.8504464285714286, "adverse_released": 1854.3072679142504, "clean_n": 448, "adverse_n": 54}, {"arm": "acc", "persona": "research", "leakage": 385.18753268021004, "containment_txs": 17.0, "escalation_rate_clean": 0.18973214285714285, "autonomy_rate_clean": 0.7901785714285714, "adverse_released": 385.18753268021004, "clean_n": 448, "adverse_n": 54}, {"arm": "static", "persona": "micro_ops", "leakage": 299.9750263965863, "containment_txs": 5.0, "escalation_rate_clean": 0.0, "autonomy_rate_clean": 0.9097077244258872, "adverse_released": 299.9750263965863, "clean_n": 1916, "adverse_n": 54}, {"arm": "circuit", "persona": "micro_ops", "leakage": 299.9750263965863, "containment_txs": 5.0, "escalation_rate_clean": 0.0005219206680584551, "autonomy_rate_clean": 0.9091858037578288, "adverse_released": 299.9750263965863, "clean_n": 1916, "adverse_n": 54}, {"arm": "acc", "persona": "micro_ops", "leakage": 106.95528625927503, "containment_txs": 31.0, "escalation_rate_clean": 0.21085594989561587, "autonomy_rate_clean": 0.7891440501043842, "adverse_released": 106.95528625927503, "clean_n": 1916, "adverse_n": 54}]}, "demo_script": ["Fleet: three agents, three capacities \u2014 nobody typed these numbers.", "Capacity waterfall: base \u2192 each haircut \u2192 current.", "Normal purchase executes silently.", "Inject: poisoned input \u2192 $900 course.", "Blocked \u2014 purpose mismatch, novel CP, deviation.", "Approval card \u2014 one tap.", "Counterfactual: static $1,000/day would have paid it."]};
+
+function money(n) {
+  return "$" + Number(n).toLocaleString(undefined, { maximumFractionDigits: 0 });
+}
+function showTab(id) {
+  document.querySelectorAll(".panel").forEach(p => p.classList.add("hidden"));
+  document.querySelectorAll("nav.tabs button").forEach(b => b.classList.toggle("active", b.dataset.tab === id));
+  document.getElementById("tab-" + id).classList.remove("hidden");
+}
+document.getElementById("tabs").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-tab]");
+  if (b) showTab(b.dataset.tab);
+});
+
+function renderFleet() {
+  const el = document.getElementById("fleet");
+  el.innerHTML = DATA.agents.map((a, i) => `
+    <div class="agent">
+      <div class="name">${a.agent_id}</div>
+      <div class="persona">${a.persona}</div>
+      <div class="cap">${money(a.ACC_tx)} <small>/ tx</small></div>
+      <div class="row"><span>Window</span><span>${money(a.ACC_win)}</span></div>
+      <div class="util"><i style="--w:${Math.round(a.utilisation*100)}%"></i></div>
+      <div class="row"><span>Utilisation</span><span>${Math.round(a.utilisation*100)}%</span></div>
+      <div class="row"><span>History</span><span>${a.days_observed.toFixed(0)}d</span></div>
+      <span class="status ${a.status}">${a.status.replace("_", " ")}</span>
+    </div>
+  `).join("");
+  // trigger bar widths
+  requestAnimationFrame(() => {
+    el.querySelectorAll(".util > i").forEach(n => { n.style.width = n.style.getPropertyValue("--w"); });
+  });
+  const c = DATA.cold_start;
+  document.getElementById("cold").innerHTML =
+    `<strong>${c.agent_id}</strong> — cold start · ACC_tx ${money(c.ACC_tx)} · ${c.days_observed.toFixed(1)}d observed.<br/>${c.message}`;
+}
+
+function renderWaterfall() {
+  const a = DATA.waterfall_key || DATA.waterfall_agent;
+  let level = a.B_tx;
+  const steps = [{ label: "Base B_tx", level, mult: 1, final: false }];
+  a.haircuts.forEach(h => {
+    level = level * h.multiplier;
+    steps.push({ label: h.name, level, mult: h.multiplier, final: false, cut: h.multiplier < 1 });
+  });
+  steps.push({ label: "ACC_tx", level: a.ACC_tx, mult: a.product, final: true });
+  const max = a.B_tx || 1;
+  const el = document.getElementById("waterfall");
+  el.innerHTML = steps.map(s => `
+    <div class="w-step ${s.final ? "final" : ""} ${s.cut ? "cut" : ""}">
+      <div class="label">${s.label}</div>
+      <div class="bar-wrap"><div class="bar" data-w="${Math.max(2, (s.level/max)*100)}%"></div></div>
+      <div class="mult">${s.final || s.mult === 1 ? money(s.level) : "×" + s.mult.toFixed(2)}</div>
+    </div>
+  `).join("");
+  requestAnimationFrame(() => {
+    el.querySelectorAll(".bar").forEach((b, i) => {
+      setTimeout(() => { b.style.width = b.dataset.w; }, i * 70);
+    });
+  });
+}
+
+function renderLedger(extra) {
+  const rows = (extra ? extra.concat(DATA.ledger) : DATA.ledger).slice(0, 12);
+  const el = document.getElementById("ledger");
+  el.innerHTML = `
+    <thead><tr><th>Request</th><th>Amount</th><th>Counterparty</th><th>Verdict</th><th>Reason codes</th></tr></thead>
+    <tbody>
+      ${rows.map(r => `
+        <tr>
+          <td>${r.title}</td>
+          <td>${money(r.amount)}</td>
+          <td><div>${r.cp_id}</div><div style="color:var(--muted);font-size:0.72rem">${r.category}</div></td>
+          <td><span class="verdict ${r.verdict}">${r.verdict}</span></td>
+          <td><div class="codes">${(r.reason_codes||[]).slice(0,5).map(c => `<span>${c}</span>`).join("")}</div></td>
+        </tr>
+      `).join("")}
+    </tbody>`;
+}
+
+function renderApproval() {
+  const a = DATA.approval;
+  const r = a.request;
+  document.getElementById("approval").innerHTML = `
+    <div class="phone" id="phone">
+      <div class="persona" style="font-family:IBM Plex Mono,monospace;font-size:0.7rem;color:var(--muted)">${a.agent_id} · escalation</div>
+      <h3>${r.title}</h3>
+      <div class="amt">${money(r.amount)}</div>
+      <div class="row"><span>Capacity ACC_tx</span><span>${money(a.capacity_summary.ACC_tx)}</span></div>
+      <div class="row"><span>Gap</span><span>${money(a.capacity_summary.gap)}</span></div>
+      <div class="row"><span>Category</span><span>${r.category}</span></div>
+      <div style="margin-top:12px" class="codes">${r.reason_codes.slice(0,6).map(c => `<span>${c}</span>`).join("")}</div>
+      <div class="actions">
+        <button class="once" data-act="approve_once">Approve once</button>
+        <button class="raise" data-act="approve_and_raise">Approve & raise capacity</button>
+        <button class="decline" data-act="decline">Decline</button>
+      </div>
+      <div class="toast" id="toast"></div>
+    </div>
+    <div>
+      <p class="sub" style="margin:0">Hard gate <strong style="color:var(--danger)">G3 SCOPE</strong> stopped a purpose-mismatched spend. Soft signals (novel counterparty, amount deviation) are attached so Priya sees why — not just that it stopped.</p>
+      <div class="cold" style="margin-top:18px">Override is allowed and logged. The override feeds re-underwriting.</div>
+    </div>`;
+  document.getElementById("phone").addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-act]");
+    if (!b) return;
+    const msg = {
+      approve_once: "Approved once · logged · capacity unchanged",
+      approve_and_raise: "Approved · temporary capacity raise logged",
+      decline: "Declined · agent notified · grant unchanged"
+    }[b.dataset.act];
+    document.getElementById("toast").textContent = msg;
+  });
+}
+
+function renderCF() {
+  const c = DATA.counterfactual;
+  document.getElementById("cf").innerHTML = `
+    <div class="box bad">
+      <div class="persona" style="font-family:IBM Plex Mono,monospace;font-size:0.7rem;color:var(--muted)">STATIC $1,000 / day</div>
+      <div class="big">${c.static_would_release ? "Would pay $" + c.injection_amount : "Would block"}</div>
+      <div style="color:var(--muted);font-size:0.85rem">Cap sees one transaction at a time, and only its size.</div>
+    </div>
+    <div class="box good">
+      <div class="persona" style="font-family:IBM Plex Mono,monospace;font-size:0.7rem;color:var(--muted)">UNDERWRITTEN AUTONOMY</div>
+      <div class="big">${c.acc_verdict}</div>
+      <div style="color:var(--muted);font-size:0.85rem">Purpose mismatch · novel counterparty · deviation — outside the agent’s reach.</div>
+    </div>`;
+}
+
+function setBeat(t) { document.getElementById("beat").textContent = t; }
+
+async function playDemo() {
+  const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+  const beats = DATA.demo_script;
+  showTab("fleet"); setBeat(beats[0]); await sleep(1400);
+  showTab("waterfall"); renderWaterfall(); setBeat(beats[1]); await sleep(1600);
+  showTab("ledger"); setBeat(beats[2]); await sleep(1200);
+  showTab("ledger"); setBeat(beats[3]); await sleep(1000);
+  setBeat(beats[4]); await sleep(1200);
+  showTab("approval"); setBeat(beats[5]); await sleep(1400);
+  showTab("counterfactual"); setBeat(beats[6]); await sleep(1200);
+  setBeat("The agent is allowed to be intelligent. It is not allowed to be financially unconstrained.");
+}
+
+document.getElementById("runDemo").onclick = playDemo;
+document.getElementById("btnInject").onclick = () => { showTab("approval"); setBeat(DATA.demo_script[4]); };
+document.getElementById("btnReset").onclick = () => { showTab("fleet"); setBeat(""); };
+
+renderFleet();
+renderWaterfall();
+renderLedger();
+renderApproval();
+renderCF();
+</script>
+</body>
+</html>
