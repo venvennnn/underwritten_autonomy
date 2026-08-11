@@ -1,0 +1,178 @@
+{
+  "citation": "CreditTransAct, DOI 10.17632/y64bbnm2s3.1, CC BY 4.0",
+  "purpose": "feature shortlist only \u2014 band values come from expert judgment, frozen separately",
+  "dropped_no_agent_analogue": [
+    "geo_velocity_kmh",
+    "geo_distance_km",
+    "merchant_location",
+    "country_consistency",
+    "ip_address_type",
+    "device_fingerprint_match",
+    "session_duration_sec",
+    "network_carrier_type",
+    "cards_on_device_30d",
+    "cvv_match_status",
+    "three_ds_auth_result",
+    "tokenization_used",
+    "failed_attempts_before_success",
+    "card_present_cnp",
+    "order_shipping_speed",
+    "merchant_risk_score"
+  ],
+  "leakage_check": {
+    "n_sample": 250000,
+    "fraud_rate": 0.049092,
+    "joint_logistic_auc": 0.9866116697873287,
+    "single_feature_auc": {
+      "transaction_amount": 0.6232390884028077,
+      "avg_amount_deviation_sigma": 0.9338759432405125,
+      "account_age_days": 0.3496210562995049,
+      "chargeback_history_count": 0.4921398589173511,
+      "merchant_category_vs_history_enc": 0.9057460194008715,
+      "transaction_velocity_1h_enc": 0.9104052533913836
+    },
+    "leakage_flag": false,
+    "note": "No trivial leakage at AUC>=0.99 on agent-analogue feature set."
+  },
+  "generator_caveat": "avg_amount_deviation_sigma and merchant_category_vs_history=never_before_category are strongly engineered (AUC/lift high). Joint AUC is under the 0.99 trivial-leakage flag but these fields are not independent behavioural measurements. Use only as cross-generator feature existence evidence.",
+  "discrimination": [
+    {
+      "feature": "transaction_amount",
+      "kind": "numeric",
+      "auc_vs_fraud": 0.6444460917038718,
+      "agent_analogue": true,
+      "keep": true
+    },
+    {
+      "feature": "avg_amount_deviation_sigma",
+      "kind": "numeric",
+      "auc_vs_fraud": 0.9350231175110972,
+      "agent_analogue": true,
+      "keep": true
+    },
+    {
+      "feature": "account_age_days",
+      "kind": "numeric",
+      "auc_vs_fraud": 0.3462384664730629,
+      "agent_analogue": true,
+      "keep": true
+    },
+    {
+      "feature": "chargeback_history_count",
+      "kind": "numeric",
+      "auc_vs_fraud": 0.4892012166361824,
+      "agent_analogue": true,
+      "keep": false
+    },
+    {
+      "feature": "merchant_category_vs_history",
+      "kind": "categorical",
+      "max_abs_log_lift": 3.0040143076105874,
+      "cells": [
+        {
+          "merchant_category_vs_history": "frequent_category",
+          "mean": 0.0054957565721382735,
+          "count": 193240
+        },
+        {
+          "merchant_category_vs_history": "never_before_category",
+          "mean": 0.9997312911460433,
+          "count": 7443
+        },
+        {
+          "merchant_category_vs_history": "no_history",
+          "mean": 0.12141302528042859,
+          "count": 29865
+        },
+        {
+          "merchant_category_vs_history": "occasional_category",
+          "mean": 0.08588374851720047,
+          "count": 16860
+        },
+        {
+          "merchant_category_vs_history": "rare_category",
+          "mean": 0.024623516884697293,
+          "count": 52592
+        }
+      ],
+      "agent_analogue": true,
+      "keep": true
+    },
+    {
+      "feature": "transaction_velocity_1h",
+      "kind": "categorical",
+      "max_abs_log_lift": 2.2810959547069913,
+      "cells": [
+        {
+          "transaction_velocity_1h": "2x_baseline",
+          "mean": 0.0360718528035684,
+          "count": 41251
+        },
+        {
+          "transaction_velocity_1h": "5x_baseline",
+          "mean": 0.2824097610574479,
+          "count": 19670
+        },
+        {
+          "transaction_velocity_1h": "burst_pattern",
+          "mean": 0.436278342455043,
+          "count": 15348
+        },
+        {
+          "transaction_velocity_1h": "within_normal",
+          "mean": 0.005064117176430624,
+          "count": 223731
+        }
+      ],
+      "agent_analogue": true,
+      "keep": true
+    }
+  ],
+  "shortlist": [
+    {
+      "feature": "amount_deviation",
+      "maps_to": "Deviation haircut \u2014 (amt \u2212 median)/(1.4826 \u00d7 MAD)",
+      "evidence": "avg_amount_deviation_sigma separates; amount right-skewed \u2192 median/MAD"
+    },
+    {
+      "feature": "velocity",
+      "maps_to": "Frequency / burn-rate haircuts",
+      "evidence": "transaction_velocity_1h shows categorical lift; needed for runaway loops"
+    },
+    {
+      "feature": "counterparty_novelty",
+      "maps_to": "CP novelty haircut",
+      "evidence": "merchant_category_vs_history is a coarse novelty proxy with lift"
+    },
+    {
+      "feature": "concentration",
+      "maps_to": "Concentration haircut",
+      "evidence": "top category share varies widely across customers (plot 3)"
+    },
+    {
+      "feature": "history_depth",
+      "maps_to": "History-depth haircut (account_age_days analogue)",
+      "evidence": "account_age_days available; thin history \u2192 smaller capacity. NOT justified by segment fraud rates."
+    },
+    {
+      "feature": "stability",
+      "maps_to": "Stability haircut \u2014 MAD(daily)/median(daily)",
+      "evidence": "per-customer CV spread is wide (plot 2); mean/\u03c3 would misfire on skew"
+    }
+  ],
+  "rejected_or_weak": [
+    {
+      "feature": "chargeback_history_count",
+      "reason": "no clean agent analogue; chargebacks are post-hoc human-card outcomes"
+    },
+    {
+      "feature": "segment fraud rates 2.5/4/7/12%",
+      "reason": "authored generator assumptions \u2014 must not justify history-depth tiers"
+    }
+  ],
+  "plots": [
+    "artifacts/ref_tail_shape.png",
+    "artifacts/ref_per_customer_cv.png",
+    "artifacts/ref_novelty_concentration.png"
+  ]
+}

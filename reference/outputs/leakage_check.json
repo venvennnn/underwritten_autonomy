@@ -1,0 +1,15 @@
+{
+  "n_sample": 250000,
+  "fraud_rate": 0.049092,
+  "joint_logistic_auc": 0.9866116697873287,
+  "single_feature_auc": {
+    "transaction_amount": 0.6232390884028077,
+    "avg_amount_deviation_sigma": 0.9338759432405125,
+    "account_age_days": 0.3496210562995049,
+    "chargeback_history_count": 0.4921398589173511,
+    "merchant_category_vs_history_enc": 0.9057460194008715,
+    "transaction_velocity_1h_enc": 0.9104052533913836
+  },
+  "leakage_flag": false,
+  "note": "No trivial leakage at AUC>=0.99 on agent-analogue feature set."
+}
