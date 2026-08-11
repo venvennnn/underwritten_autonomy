@@ -141,17 +141,19 @@ def compute_haircuts(
     z = robust_z(req.amount, amts) if len(amts) else 8.0
     h_dev = bands.apply_bands(z, _shift_bands(bands.DEVIATION_BANDS, tau))
 
-    # Burn rate
+    # Burn rate — prospective (include current request)
     med_daily = median(daily) if len(daily) else 0.0
-    burn = (hist.spend_24h / med_daily) if med_daily > 1e-9 else (
-        0.0 if hist.spend_24h <= 0 else 10.0
+    spend_24h_prospective = hist.spend_24h + req.amount
+    burn = (spend_24h_prospective / med_daily) if med_daily > 1e-9 else (
+        0.0 if spend_24h_prospective <= 0 else 10.0
     )
     h_burn = bands.apply_bands(burn, _shift_bands(bands.BURN_RATE_BANDS, tau))
 
-    # Frequency
+    # Frequency — prospective (include current request)
     p95_hourly = percentile(hist.hourly_counts, 95) if len(hist.hourly_counts) else 0.0
-    freq = (hist.count_1h / p95_hourly) if p95_hourly > 1e-9 else (
-        0.0 if hist.count_1h <= 1 else 10.0
+    count_1h_prospective = hist.count_1h + 1
+    freq = (count_1h_prospective / p95_hourly) if p95_hourly > 1e-9 else (
+        0.0 if count_1h_prospective <= 1 else 10.0
     )
     h_freq = bands.apply_bands(freq, _shift_bands(bands.FREQUENCY_BANDS, tau))
 
@@ -235,18 +237,25 @@ def reason_codes_for(
         [h for h in haircuts if h.multiplier < 0.999],
         key=lambda h: h.multiplier,
     )
-    name_map = {
-        "deviation": "AMOUNT_DEVIATION",
-        "burn_rate": "BURN_RATE",
-        "frequency": "VELOCITY_SPIKE",
-        "grant_pacing": "GRANT_OVERSPEND_PACE",
-        "cp_novelty": "NOVEL_COUNTERPARTY",
-        "concentration": "COUNTERPARTY_CONCENTRATION",
-        "stability": "SPEND_INSTABILITY",
-        "history_depth": "THIN_HISTORY",
-    }
     for h in active:
-        codes.append(name_map.get(h.name, h.name.upper()))
+        if h.name == "history_depth":
+            codes.append("THIN_HISTORY" if h.multiplier <= 0.40 else "LIMITED_HISTORY")
+        elif h.name == "deviation":
+            codes.append("AMOUNT_DEVIATION")
+        elif h.name == "burn_rate":
+            codes.append("BURN_RATE")
+        elif h.name == "frequency":
+            codes.append("VELOCITY_SPIKE")
+        elif h.name == "grant_pacing":
+            codes.append("GRANT_OVERSPEND_PACE")
+        elif h.name == "cp_novelty":
+            codes.append("NOVEL_COUNTERPARTY")
+        elif h.name == "concentration":
+            codes.append("COUNTERPARTY_CONCENTRATION")
+        elif h.name == "stability":
+            codes.append("SPEND_INSTABILITY")
+        else:
+            codes.append(h.name.upper())
 
     if req.amount > acc_tx + 1e-9:
         codes.append("EXCEEDS_TX_CAPACITY")
@@ -274,11 +283,20 @@ def evaluate_request(
     acc_win = b_win * prod
 
     if gates:
+        # Gates determine the verdict; still surface active haircuts so the
+        # human sees purpose mismatch AND behavioural signals (demo beat 0:55).
+        codes = reason_codes_for(
+            "BLOCK", gates, haircuts, req, acc_tx, acc_win, hist.spend_24h
+        )
+        soft = reason_codes_for(
+            "ESCALATE", [], haircuts, req, acc_tx, acc_win, hist.spend_24h
+        )
+        for c in soft:
+            if c not in codes:
+                codes.append(c)
         return Decision(
             verdict="BLOCK",
-            reason_codes=reason_codes_for(
-                "BLOCK", gates, haircuts, req, acc_tx, acc_win, hist.spend_24h
-            ),
+            reason_codes=codes,
             amount=req.amount,
             acc_tx=acc_tx,
             acc_win=acc_win,
