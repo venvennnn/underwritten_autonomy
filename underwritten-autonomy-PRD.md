@@ -104,11 +104,12 @@ RiskAttestation {
   agentId, grantHash,
   target, selector, value,
   accTx, accWin,
+  runId, bandVersionHash,
   nonce, expiry
 }
 ```
 
-Verdicts `AUTONOMOUS` / `ESCALATE` / `BLOCK` are produced off-chain; only an `AUTONOMOUS` (or human-approved override) path yields a signable attestation the validator will accept.
+Verdicts `AUTONOMOUS` / `ESCALATE` / `BLOCK` are produced off-chain; only an `AUTONOMOUS` (or human-approved override) path yields a signable attestation the validator will accept. The attestation commits to the **run ID** and **band-version hash** so the policy in force at decision time is provable.
 
 ### Degraded-mode floor
 
@@ -141,6 +142,30 @@ No model touches G1–G4. That's deliberate: the injection demo is contained by 
 ### Open problem — VendorAllowlist
 
 Grants must enumerate vendor **addresses and function selectors** up front. You cannot authorise "any data vendor" as a category string on-chain — categories are an issuance-time abstraction only. The likely path is a curated registry, **VendorAllowlist**, mapping `(category → {(address, selector)})` that Priya (or Dev) selects when composing a grant. Cold vendors require an explicit allowlist update before the agent can pay them under G3. This is a product constraint, not a footnote: Stage 2 must ship VendorAllowlist (even if stubbed) alongside the grant composer.
+
+---
+
+## 7a. Why an agent
+
+Hard gate G3 enforces an allowlist of contract addresses. But a grant is written by a human in intent language — *"datasets and API credits for the Q3 competitor study."* Something must decide whether a given counterparty belongs inside that intent.
+
+That judgment is irreducibly linguistic and irreducibly operator-specific. Whether a vendor counts as "infrastructure" depends on how this company categorises spend. Whether a novel counterparty fits a stated purpose requires reading the purpose, understanding the task the agent is performing, and reasoning about whether a legitimate version of that task would involve this vendor. No lookup table generalises: the same address is in-scope for one grant and out-of-scope for another.
+
+**Without the agent, Underwritten Autonomy works on exactly one grant — the one whose allowlist was hand-authored. With it, it works on any grant a human can express in plain language.**
+
+That is the Track 2 claim. The risk engine is statistics. The gates are deterministic. The agent is the component that makes the product general — the same structural role as mutability elicitation in systems that must turn operator intent into enforceable structure.
+
+Secondary agent responsibilities (never producing a capacity number):
+
+- proposing a category taxonomy from observed spend
+- drafting the grant struct from intent language
+- resolving categories → VendorAllowlist `(address, selector)` proposals with one-line rationales
+- annotating a proposed grant against behavioural history (*"requested budget is 3.4× trailing monthly spend"*)
+- translating reason codes into consumer-readable escalation text
+
+**Human gate on scope resolution.** The agent proposes the address allowlist; **a human confirms it before the grant is signed.** One gate, at grant issuance — not per transaction. Agent payments happen at machine speed; gating every spend defeats the product. Gate the assumptions, not the executions.
+
+The LLM never sets a limit. It proposes scope. The engine sizes. The chain enforces. The human confirms scope and handles exceptions.
 
 ---
 
@@ -178,7 +203,9 @@ Multiplicative so factors compound and capacity can never go negative or exceed 
 
 **The freeze is evidence.** Bands are committed in dated commit `d927759` (`bands-v1.0`) *before* the generator exists. A judge can check the log.
 
-### 8.3 Decision
+**Band version hash.** The frozen table is hashed (`bandVersionHash`, derived from `engine/bands.py` at freeze). The hash appears in the demo header, every run record, and every attestation — so "which scorecard decided this" is always answerable.
+
+### 8.3 Decision and run records
 
 ```
 any hard gate fails            → BLOCK
@@ -186,6 +213,23 @@ amt > ACC_tx                   → ESCALATE
 spend_24h + amt > ACC_win      → ESCALATE
 otherwise                      → AUTONOMOUS  (+ sign attestation)
 ```
+
+Every assessment gets a **run ID** (`ACC-YYYY-MMDD-NNNN`) recording: input request, full feature vector, `bandVersionHash`, all eight multipliers, resulting capacity, verdict. The ID appears in the ledger row. An underwriting decision that cannot be reconstructed six months later is not auditable — and auditability is the pitch.
+
+**Reason codes dereference to computed values.** Each code carries its own evidence — never LLM prose as the source of truth:
+
+```
+{
+  factor: 'deviation',
+  feature: 'robust_z',
+  value: 7.42,
+  band: '4–8',
+  multiplier: 0.40,
+  text: '7.4σ robust — band 4–8 → ×0.40'
+}
+```
+
+Render the text; keep `value` / `band` / `multiplier` in the object and expose them on hover. A displayed justification must be re-derivable from a recorded feature value.
 
 ### 8.4 Tightness knob `τ`
 
@@ -253,7 +297,27 @@ Beating (1) alone is worthless. (2) is the real incumbent.
 - **Per-agent underwritten limit table** — same infrastructure, three different capacities, nothing typed. Two seconds to understand.
 - **Leakage-vs-escalation frontier** — sweep `τ`, one curve per arm. ACC below-and-left. Frames the problem as a trade-off, which is what limit management is.
 
-**Robustness:** sensitivity across a grid of generator parameters (ordering must hold); ablation table showing which factor earns its keep.
+**Ablation table (deck artifact).** Which of the eight factors earns its keep — velocity-only, deviation-only, gates-only vs full ACC. Already produced by the harness (`artifacts/ablation.png`). Promote to a deck slide; ~disproportionate credibility for the lines of code.
+
+### Band sensitivity study
+
+"You picked those cutoffs arbitrarily" is the most likely technical objection. Convert it into a finding:
+
+- Perturb every band cutoff **±25%** (runtime only — frozen table untouched), re-run the full evaluation.
+- Plot leakage and escalation as a **band**, not a point.
+- Report which factors the result is sensitive to and which barely matter.
+
+A factor the result is insensitive to is a factor you can drop (feeds the cut list). Artifact: `artifacts/sensitivity.png` / `eval/sensitivity.py`.
+
+**Robustness:** sensitivity across a grid of generator parameters (ordering must hold); ablation + band-cutoff sensitivity as above.
+
+---
+
+## 10a. Figure discipline
+
+Only numbers reproducible from `python -m eval.harness` (and named companion scripts such as `eval/sensitivity.py`) may appear in the deck, the demo, or the submission. Where two similar figures exist from different runs, both are named and their sample definitions stated; they are never used interchangeably.
+
+**Known collision risk:** leakage figures from the persona-level sweep and from the single-scenario walkthrough differ by construction (different *n*, different adverse mix). Never quote one as the other. Counterfactual strip in the demo counts **adverse traffic only** and therefore flatters the engine — state that in the caption before a judge finds it.
 
 ---
 
@@ -263,12 +327,12 @@ Beating (1) alone is worthless. (2) is the real incumbent.
 |---|---|---|
 | **Fleet view** | Every agent, capacity, utilisation, status | S1 ✅ built |
 | **Capacity waterfall** | base → each haircut → current. The signature screen. | S1 ✅ built |
-| **Decision ledger** | Every request, verdict, reason codes | S1 ✅ built |
-| **Counterfactual strip** | What a static cap would have released | S1 ✅ built |
+| **Grant composer** | Intent in → proposed allowlist with rationales + checkboxes + risk annotation; human confirms before sign. Makes the agent visible. | S1 mock |
+| **Decision ledger** | Every request, verdict, run ID, evidence-bearing reason codes | S1 ✅ |
+| **Counterfactual strip** | What a static cap would have released (adverse-only caveat in caption) | S1 ✅ |
 | **On-chain grant panel** | Smart account, session key, ERC-7715 grant hash, remaining budget, expiry — labelled *specification — not live state* | S1 display |
-| **EIP-712 attestation view** | Typed struct per decision (collapsed) | S1 display |
-| **Approval inbox** | Escalations with one-tap actions | S1 |
-| **Grant composer** | NL in, structured grant + risk annotation, diff before sign | S1 mock |
+| **EIP-712 attestation view** | Typed struct per decision (collapsed); includes run ID + bandVersionHash | S1 display |
+| **Approval inbox** | Escalations with three actions: approve once / raise / decline | S1 ✅ |
 | **Incident timeline** | What it tried, where it stopped, what it saved | S2 |
 | **Policy frontier** | Interactive `τ` dial | S2 stretch |
 
@@ -276,9 +340,9 @@ Beating (1) alone is worthless. (2) is the real incumbent.
 
 **Cold start.** New agent, no history, capacity capped at 40%. The UI *says so*: "capacity is limited until 7 days of behaviour is observed." Turning "we have no data" into a visible feature beats hedging in Q&A.
 
-**Grant issue.** Priya writes intent in plain language. The LLM proposes a structured grant; **the diff is shown before commit**, annotated by the risk engine ("requested budget is 3.4× trailing monthly spend"), and categories are resolved through **VendorAllowlist** into `(address, selector)` pairs. The LLM drafts; it never commits.
+**Grant issue (scope resolution).** Priya writes intent in plain language. The agent proposes a structured grant and a VendorAllowlist-resolved `(address, selector)` set — each row with a one-line rationale and accept/reject. **A human confirms the allowlist before the grant is signed** (one gate at issuance, not per tx). The risk engine annotates the draft (*"requested budget is 3.4× trailing monthly spend"*). The LLM drafts scope; it never commits and never sets a capacity number.
 
-**Escalation.** Request, capacity, ranked reason codes, three actions: approve once / approve and raise capacity / decline. Thirty seconds on a phone. That is the entire UX bet.
+**Escalation.** Request, capacity, ranked reason codes (with feature/band/multiplier evidence), three actions: approve once / approve and raise capacity / decline. Thirty seconds on a phone. That is the entire UX bet.
 
 ---
 
@@ -317,7 +381,8 @@ Not building: a wallet, a treasury manager, accounting integrations, fiat rails,
 | Charts | matplotlib → static PNG for deck | Deterministic; no live-render risk on stage |
 | Smart account | **ERC-4337** | Session-key / UserOp substrate for agent execution |
 | Permissions grant | **ERC-7715** (`wallet_requestExecutionPermissions`) | Scoped, expiring permissions from wallet → session account. **Status: Draft** ([EIP-7715](https://eips.ethereum.org/EIPS/eip-7715)) — **must re-verify against the chosen account stack** (MetaMask Delegation Toolkit / Coinbase Smart Wallet / Biconomy / ZeroDev Kernel differ in redeem path and companion ERCs such as 7710) before locking Stage-2 interfaces |
-| Attestation payload | **EIP-712** typed data | Nonced, short-TTL, call-bound risk attestation the validator checks |
+| Attestation payload | **EIP-712** typed data | Nonced, short-TTL, call-bound risk attestation (includes run ID + band-version hash) |
+| Settlement asset | **USDC** (testnet in Stage 2) | Stable unit of account for agent spend demos |
 | Contract (**P1 only**) | Solidity + Foundry, testnet | Deliberately after 16 Aug |
 
 **Rejected: Streamlit.** Rebuilding a working console costs days, and the rerun model makes a 90-second demo laggy.
@@ -368,7 +433,8 @@ Not building: a wallet, a treasury manager, accounting integrations, fiat rails,
 | Contract bleeds into Stage 1 | P1. Nothing on-chain ships before 16 Aug. Demo grant panel is labelled *specification — not live state*. |
 | ERC-7715 still Draft | Flagged in §13. Stage 2 picks an account stack and re-verifies method names / redeem path before locking ABIs. |
 | Counterfactual flatters us | It counts adverse traffic only. State this in the caption before a judge finds it. |
-| VendorAllowlist friction | Named open problem in §7. Cannot pretend category strings are on-chain scope. |
+| "Why is this Track 2?" | §7a: without the agent, the product works on one hand-authored allowlist; with it, any grant expressible in plain language. G3 is linguistic at issuance. |
+| "You picked cutoffs arbitrarily" | Band sensitivity study (±25% cutoffs): leakage/escalation as a band; factors that don't move the needle are cut candidates. |
 
 ---
 
@@ -380,3 +446,15 @@ Not building: a wallet, a treasury manager, accounting integrations, fiat rails,
 - **IP and privacy.** Synthetic data only. No scraped or real transaction records anywhere in the demo.
 - **Sponsor materials.** Check Devpost Updates, Discussions, and Discord for SNZ/CCTF SDKs or credits before building.
 - **Stage 2.** At least one member must attend in person at NTU, 21–23 Aug.
+
+---
+
+## 18. Boundaries
+
+- Underwritten Autonomy **does not make payment decisions**. It sizes capacity and produces evidence; a human resolves every escalation and may override with the override logged.
+- **Adverse-process findings are defender findings.** The low-and-slow evasion is disclosed to the operator as a known limitation, not published as a recipe. *(An operator whose controls can be walked past in 90%-of-ceiling increments is already being walked past — silently.)*
+- **Reason codes are lender-side.** They explain a decision to the operator. They are never exposed to a counterparty, and never promise that a modified request would be approved.
+- Demo data is **synthetic**; every planted mechanism is documented in the generator. No real transaction data anywhere.
+- The system reads transaction metadata and grant state. It requires no PII and no access to the treasury key.
+- Findings are **diagnostic**. Limit policy remains with the operator.
+- The LLM **never produces a capacity number**. Scope proposals and escalation text only; the engine sizes; the chain enforces.

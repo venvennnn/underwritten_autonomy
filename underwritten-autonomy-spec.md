@@ -87,12 +87,16 @@ RiskAttestation {
   uint256  value;
   uint256  accTx;
   uint256  accWin;
+  bytes32  runId;
+  bytes32  bandVersionHash;
   uint256  nonce;
   uint256  expiry;      // ~ now + 60s
 }
 ```
 
-Validator checks: signature from risk-engine key, `expiry > now`, nonce unused, `(target, selector, value)` match the UserOp call, `value ≤ accTx` (and window accounting as implemented). Session key alone is insufficient.
+Validator checks: signature from risk-engine key, `expiry > now`, nonce unused, `(target, selector, value)` match the UserOp call, `value ≤ accTx`, and commits to `runId` + `bandVersionHash`. Session key alone is insufficient.
+
+See PRD §7a (why an agent), §10a (figure discipline), §18 (boundaries).
 
 ---
 
