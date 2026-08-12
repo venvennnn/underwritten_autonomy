@@ -246,6 +246,34 @@ footer.site-foot {
   color: var(--muted); font-size: 0.8rem; line-height: 1.5; max-width: 72ch;
 }
 footer.site-foot strong { color: var(--ink); font-weight: 600; }
+
+.composer-intent {
+  width: 100%; min-height: 72px; font: inherit; padding: 12px; border: 1px solid var(--line);
+  background: #fff; color: var(--text); resize: vertical;
+}
+.composer-actions { display: flex; gap: 8px; margin: 10px 0 16px; flex-wrap: wrap; }
+.composer-actions button {
+  font: inherit; font-size: 0.82rem; padding: 8px 12px; cursor: pointer;
+  border: 1px solid var(--line); background: #fff; color: var(--text);
+}
+.composer-actions button.primary { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
+.allow-row {
+  display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: start;
+  padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 0.84rem;
+}
+.allow-row .addr { font-family: "IBM Plex Mono", monospace; font-size: 0.72rem; color: var(--ink); word-break: break-all; }
+.allow-row .why { color: var(--muted); font-size: 0.78rem; margin-top: 4px; }
+.risk-note {
+  margin-top: 14px; padding: 12px 14px; border-left: 3px solid var(--warn);
+  background: rgba(196,132,29,0.08); font-size: 0.86rem;
+}
+.codes span[title] { cursor: help; border-color: rgba(47,143,214,0.35); }
+.run-id { font-family: "IBM Plex Mono", monospace; font-size: 0.65rem; color: var(--muted); }
+.evidence-row {
+  font-family: "IBM Plex Mono", monospace; font-size: 0.68rem; color: var(--muted);
+  margin-top: 4px;
+}
+
 @keyframes rise {
   from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: none; }
@@ -263,7 +291,7 @@ footer.site-foot strong { color: var(--ink); font-weight: 600; }
     <div class="meta">
       Track 2 · NTU InnovateX 2026<br/>
       Bands frozen 2026-08-11 · bands-v1.0<br/>
-      Fail closed to hard gates
+      bandVersionHash <code>6299b867c4e0239d</code>
     </div>
   </header>
 
@@ -277,6 +305,7 @@ footer.site-foot strong { color: var(--ink); font-weight: 600; }
   <nav class="tabs" id="tabs">
     <button data-tab="fleet" class="active">Fleet</button>
     <button data-tab="waterfall">Capacity waterfall</button>
+    <button data-tab="composer">Grant composer</button>
     <button data-tab="ledger">Decision ledger</button>
     <button data-tab="approval">Approval inbox</button>
     <button data-tab="counterfactual">Counterfactual</button>
@@ -294,6 +323,13 @@ footer.site-foot strong { color: var(--ink); font-weight: 600; }
     <h2>Capacity waterfall</h2>
     <p class="sub">Base capacity → each haircut → underwritten limit. Multiplicative, never negative.</p>
     <div class="waterfall" id="waterfall"></div>
+  </section>
+
+
+  <section class="panel hidden" id="tab-composer">
+    <h2>Grant composer</h2>
+    <p class="sub">Intent → proposed allowlist. Human confirms before sign. <em>Stage-1 mock — agent proposes; engine annotates; LLM never sets a capacity number.</em></p>
+    <div class="composer" id="composer"></div>
   </section>
 
   <section class="panel hidden" id="tab-ledger">
@@ -315,7 +351,7 @@ footer.site-foot strong { color: var(--ink); font-weight: 600; }
     <h2>Counterfactual</h2>
     <p class="sub">What a static daily cap would have released.</p>
     <div class="cf" id="cf"></div>
-    <p class="caption">Counterfactual counts adverse traffic only.</p>
+    <p class="caption">Counterfactual counts <strong>adverse traffic only</strong> and therefore flatters the engine — do not quote beside persona-sweep leakage from <code>eval.harness</code>.</p>
   </section>
 
   <footer class="site-foot">
@@ -323,7 +359,7 @@ footer.site-foot strong { color: var(--ink); font-weight: 600; }
     The grant and attestation envelope is independently verifiable and non-repudiable
     by a vendor, auditor, or insurer who does not trust the operator’s logs.
     The risk attestation is mandatory at execution — not an advisory sidecar —
-    so haircuts bind to the exact call. Bands frozen 2026-08-11 · <code>bands-v1.0</code>.
+    so haircuts bind to the exact call. Bands frozen 2026-08-11 · <code>bands-v1.0</code> · <code>6299b867c4e0239d</code>.
   </footer>
 </div>
 <script>
@@ -343,6 +379,70 @@ const GRANT_SPEC = {
     { label: "saas/seat", address: "0x5AA50000000000000000000000000000000001", selector: "0xa9059cbb" },
     { label: "cloud/invoice", address: "0xC10CD000000000000000000000000000000002", selector: "0x095ea7b3" },
     { label: "office/supply", address: "0x0FF1CE00000000000000000000000000000003", selector: "0x23b872dd" }
+  ]
+};
+
+
+const BAND_VERSION_HASH = "6299b867c4e0239db3c28884219f2f1bb7c820d5c8ab5d5f790dd2e87e15b82b";
+const BAND_VERSION_SHORT = "6299b867c4e0239d";
+
+const BAND_LABELS = {
+  deviation: [[2,1],[4,0.7],[8,0.4],[Infinity,0.15]],
+  burn_rate: [[1.5,1],[3,0.6],[6,0.3],[Infinity,0.1]],
+  frequency: [[2,1],[5,0.65],[Infinity,0.25]],
+  grant_pacing: [[1.5,1],[3,0.75],[Infinity,0.45]],
+  concentration: [[0.4,1],[0.7,0.8],[Infinity,0.6]],
+  stability: [[0.3,1],[0.7,0.85],[Infinity,0.65]],
+  history_depth: [[7,0.4],[30,0.75],[Infinity,1]],
+  cp_novelty: "discrete"
+};
+
+function bandFor(factor, value, multiplier) {
+  const table = BAND_LABELS[factor];
+  if (!table || table === "discrete") {
+    if (factor === "cp_novelty") {
+      if (value >= 5) return "≥5";
+      if (value >= 2) return "2–4";
+      return "≤1";
+    }
+    return "—";
+  }
+  let lo = 0;
+  for (const [hi, mult] of table) {
+    if (value < hi || hi === Infinity) {
+      const right = hi === Infinity ? "∞" : String(hi);
+      return lo + "–" + right;
+    }
+    lo = hi;
+  }
+  return "—";
+}
+
+function evidenceFromHaircut(h) {
+  const band = bandFor(h.name, h.feature, h.multiplier);
+  const text = h.name + ": feature=" + Number(h.feature).toFixed(3) + " · band " + band + " · ×" + Number(h.multiplier).toFixed(2);
+  return {
+    factor: h.name,
+    feature: h.name === "deviation" ? "robust_z" : h.name,
+    value: h.feature,
+    band,
+    multiplier: h.multiplier,
+    text
+  };
+}
+
+function runIdFor(idx) {
+  return "ACC-2026-0811-" + String(idx + 1).padStart(4, "0");
+}
+
+const COMPOSER_MOCK = {
+  intent: "Datasets and API credits for the Q3 competitor study — research tools only, no travel.",
+  annotation: "Requested budget $12,000 is 3.4× trailing monthly spend for agent-research ($3,530). History depth 40d · Π(h)=0.85.",
+  rows: [
+    { accept: true, label: "research/data-api", address: "0xDA7A0000000000000000000000000000000001", selector: "0xa9059cbb", rationale: "Matches 'datasets' — established research data vendor in VendorAllowlist." },
+    { accept: true, label: "saas/nlp-api", address: "0x5AA50000000000000000000000000000000011", selector: "0x095ea7b3", rationale: "API credits for competitor text analysis — in-scope for research grant." },
+    { accept: true, label: "education/journal", address: "0xEDU00000000000000000000000000000000002", selector: "0x23b872dd", rationale: "Journal access for the study — category education maps via VendorAllowlist." },
+    { accept: false, label: "travel/booking", address: "0x7RAVE100000000000000000000000000000003", selector: "0xa9059cbb", rationale: "Travel not in stated intent — agent proposes exclude; human confirms." }
   ]
 };
 
@@ -495,29 +595,42 @@ function renderLedger(extra) {
   const rows = (extra ? extra.concat(DATA.ledger) : DATA.ledger).slice(0, 12);
   const el = document.getElementById("ledger");
   el.innerHTML = `
-    <thead><tr><th>Request</th><th>Amount</th><th>Counterparty</th><th>Verdict</th><th>Reason codes</th></tr></thead>
+    <thead><tr><th>Run ID</th><th>Request</th><th>Amount</th><th>Verdict</th><th>Evidence reason codes</th></tr></thead>
     <tbody>
-      ${rows.map(r => `
+      ${rows.map((r, i) => {
+        const rid = r.run_id || runIdFor(i);
+        const evidence = (r.haircuts || []).filter(h => h.multiplier < 0.999).map(evidenceFromHaircut);
+        const gateBits = (r.gate_failures || []).map(g => ({
+          factor: g, feature: 'hard_gate', value: 1, band: 'fail', multiplier: 0, text: g + ' hard gate'
+        }));
+        const all = gateBits.concat(evidence).slice(0, 6);
+        const chips = all.length ? all : [{ text: 'within capacity', factor: 'ok', value: 0, band: '—', multiplier: 1 }];
+        return `
         <tr>
-          <td>${r.title}</td>
+          <td><div class="run-id">${rid}</div><div class="run-id">${BAND_VERSION_SHORT}</div></td>
+          <td>${r.title}<div style="color:var(--muted);font-size:0.72rem">${r.cp_id} · ${r.category}</div></td>
           <td>${money(r.amount)}</td>
-          <td><div>${r.cp_id}</div><div style="color:var(--muted);font-size:0.72rem">${r.category}</div></td>
           <td><span class="verdict ${r.verdict}">${r.verdict}</span></td>
-          <td><div class="codes">${(r.reason_codes||[]).slice(0,5).map(c => `<span>${c}</span>`).join("")}</div></td>
-        </tr>
-      `).join("")}
+          <td>
+            <div class="codes">${chips.map(c =>
+              `<span title="value=${c.value} · band ${c.band} · ×${c.multiplier}">${c.text}</span>`
+            ).join("")}</div>
+          </td>
+        </tr>`;
+      }).join("")}
     </tbody>`;
 
-  // EIP-712 payloads — display only; uses already-computed ACC from DATA (no recompute).
   const list = document.getElementById("attestationList");
   list.innerHTML = rows.map((r, i) => {
     const att = buildAttestation(r, i);
+    att.message.runId = r.run_id || runIdFor(i);
+    att.message.bandVersionHash = "0x" + BAND_VERSION_HASH.slice(0, 64);
     const signNote = att.meta.would_sign
       ? "would be signed (~60s TTL)"
       : "not signed — " + r.verdict;
     return `
       <details class="eip712">
-        <summary>EIP-712 RiskAttestation · ${r.title} · ${money(r.amount)} · ACC_tx ${money(r.acc_tx)} · ${signNote}</summary>
+        <summary>EIP-712 RiskAttestation · ${att.message.runId} · ${r.title} · ACC_tx ${money(r.acc_tx)} · ${signNote}</summary>
         <pre>${JSON.stringify(att, null, 2)}</pre>
       </details>`;
   }).join("");
@@ -557,6 +670,55 @@ function renderApproval() {
     document.getElementById("toast").textContent = msg;
   });
 }
+
+
+function renderComposer() {
+  const m = COMPOSER_MOCK;
+  const el = document.getElementById("composer");
+  if (!el) return;
+  el.innerHTML = `
+    <label class="k" style="display:block;margin-bottom:6px;color:var(--muted);font-size:0.72rem">INTENT (plain language)</label>
+    <textarea class="composer-intent" id="intentBox">${m.intent}</textarea>
+    <div class="composer-actions">
+      <button class="primary" id="btnPropose">Propose allowlist</button>
+      <button id="btnConfirmGrant">Confirm scope & prepare grant</button>
+    </div>
+    <div class="spec-caption" style="font-family:IBM Plex Mono,monospace;font-size:0.78rem;color:var(--muted);margin-bottom:8px">specification — not live state · human gate at issuance</div>
+    <div id="allowList"></div>
+    <div class="risk-note" id="riskNote"><strong>Risk engine annotation (not LLM):</strong> ${m.annotation}</div>
+    <div class="toast" id="composerToast" style="margin-top:10px;font-family:IBM Plex Mono,monospace;font-size:0.72rem;color:var(--signal);min-height:1.2em"></div>
+  `;
+  const paint = () => {
+    document.getElementById("allowList").innerHTML = m.rows.map((row, i) => `
+      <div class="allow-row">
+        <input type="checkbox" data-i="${i}" ${row.accept ? "checked" : ""}/>
+        <div>
+          <div><strong>${row.label}</strong> · <span style="color:var(--muted)">${row.selector}</span></div>
+          <div class="addr">${row.address}</div>
+          <div class="why">${row.rationale}</div>
+        </div>
+      </div>
+    `).join("");
+  };
+  paint();
+  document.getElementById("btnPropose").onclick = () => {
+    document.getElementById("composerToast").textContent =
+      "Agent proposed 4 VendorAllowlist rows from intent. Human must confirm before sign.";
+    paint();
+  };
+  document.getElementById("btnConfirmGrant").onclick = () => {
+    const checked = [...document.querySelectorAll("#allowList input:checked")].length;
+    document.getElementById("composerToast").textContent =
+      `Scope confirmed · ${checked} targets accepted · grant ready for signature (LLM did not set a limit).`;
+  };
+  document.getElementById("allowList").addEventListener("change", (e) => {
+    const t = e.target;
+    if (t.matches("input[type=checkbox]")) {
+      m.rows[Number(t.dataset.i)].accept = t.checked;
+    }
+  });
+}
+
 
 function renderCF() {
   const c = DATA.counterfactual;
@@ -607,6 +769,7 @@ document.getElementById("btnReset").onclick = () => { showTab("fleet"); setBeat(
 
 renderFleet();
 renderGrantPanel();
+renderComposer();
 renderWaterfall();
 renderLedger();
 renderApproval();

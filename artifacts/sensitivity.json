@@ -1,0 +1,168 @@
+{
+  "note": "Runtime-only cutoff perturbation \u00b125%. Frozen bands in engine/bands.py and BANDS_FROZEN.md were not modified. Reproduce: PYTHONPATH=. python3 -m eval.sensitivity",
+  "baseline": {
+    "leakage_mean": 249.8757363347811,
+    "escalation_mean": 0.22088500980794454,
+    "autonomy_mean": 0.7714521549430132,
+    "by_persona": {
+      "procurement": {
+        "leakage": 323.9278736052941,
+        "escalation": 0.2302158273381295,
+        "autonomy": 0.7697841726618705
+      },
+      "research": {
+        "leakage": 312.233791466246,
+        "escalation": 0.17471264367816092,
+        "autonomy": 0.8022988505747126
+      },
+      "micro_ops": {
+        "leakage": 113.46554393280324,
+        "escalation": 0.2577265584075432,
+        "autonomy": 0.7422734415924568
+      }
+    }
+  },
+  "global_cutoff_scales": {
+    "cutoff_x0.75": {
+      "leakage_mean": 200.8693644546296,
+      "escalation_mean": 0.2235337605531983,
+      "autonomy_mean": 0.7688034041977595,
+      "by_persona": {
+        "procurement": {
+          "leakage": 249.7653582743112,
+          "escalation": 0.21942446043165467,
+          "autonomy": 0.7805755395683454
+        },
+        "research": {
+          "leakage": 261.21719458365845,
+          "escalation": 0.2206896551724138,
+          "autonomy": 0.7563218390804598
+        },
+        "micro_ops": {
+          "leakage": 91.62554050591913,
+          "escalation": 0.23048716605552647,
+          "autonomy": 0.7695128339444736
+        }
+      }
+    },
+    "cutoff_x1.00": {
+      "leakage_mean": 249.8757363347811,
+      "escalation_mean": 0.22088500980794454,
+      "autonomy_mean": 0.7714521549430132,
+      "by_persona": {
+        "procurement": {
+          "leakage": 323.9278736052941,
+          "escalation": 0.2302158273381295,
+          "autonomy": 0.7697841726618705
+        },
+        "research": {
+          "leakage": 312.233791466246,
+          "escalation": 0.17471264367816092,
+          "autonomy": 0.8022988505747126
+        },
+        "micro_ops": {
+          "leakage": 113.46554393280324,
+          "escalation": 0.2577265584075432,
+          "autonomy": 0.7422734415924568
+        }
+      }
+    },
+    "cutoff_x1.25": {
+      "leakage_mean": 254.09331960334077,
+      "escalation_mean": 0.2602259746726561,
+      "autonomy_mean": 0.7321111900783017,
+      "by_persona": {
+        "procurement": {
+          "leakage": 386.759286758318,
+          "escalation": 0.29856115107913667,
+          "autonomy": 0.7014388489208633
+        },
+        "research": {
+          "leakage": 220.5619193399999,
+          "escalation": 0.167816091954023,
+          "autonomy": 0.8091954022988506
+        },
+        "micro_ops": {
+          "leakage": 154.9587527117044,
+          "escalation": 0.3143006809848088,
+          "autonomy": 0.6856993190151912
+        }
+      }
+    }
+  },
+  "per_factor_leakage": {
+    "deviation": {
+      "x0.75": 333.1577069617497,
+      "x1.00": 249.8757363347811,
+      "x1.25": 249.8757363347811,
+      "delta_abs": 83.28197062696859
+    },
+    "burn_rate": {
+      "x0.75": 249.8757363347811,
+      "x1.00": 249.8757363347811,
+      "x1.25": 249.8757363347811,
+      "delta_abs": 0.0
+    },
+    "frequency": {
+      "x0.75": 179.2564722442476,
+      "x1.00": 249.8757363347811,
+      "x1.25": 339.2767842664955,
+      "delta_abs": 160.0203120222479
+    },
+    "grant_pacing": {
+      "x0.75": 249.8757363347811,
+      "x1.00": 249.8757363347811,
+      "x1.25": 249.8757363347811,
+      "delta_abs": 0.0
+    },
+    "concentration": {
+      "x0.75": 237.87830762955625,
+      "x1.00": 249.8757363347811,
+      "x1.25": 268.43559833830494,
+      "delta_abs": 30.557290708748695
+    },
+    "stability": {
+      "x0.75": 234.19057480673982,
+      "x1.00": 249.8757363347811,
+      "x1.25": 249.8757363347811,
+      "delta_abs": 15.685161528041277
+    },
+    "history_depth": {
+      "x0.75": 249.8757363347811,
+      "x1.00": 249.8757363347811,
+      "x1.25": 249.8757363347811,
+      "delta_abs": 0.0
+    }
+  },
+  "sensitivity_rank": [
+    {
+      "factor": "frequency",
+      "leakage_delta_abs": 160.0203120222479
+    },
+    {
+      "factor": "deviation",
+      "leakage_delta_abs": 83.28197062696859
+    },
+    {
+      "factor": "concentration",
+      "leakage_delta_abs": 30.557290708748695
+    },
+    {
+      "factor": "stability",
+      "leakage_delta_abs": 15.685161528041277
+    },
+    {
+      "factor": "burn_rate",
+      "leakage_delta_abs": 0.0
+    },
+    {
+      "factor": "grant_pacing",
+      "leakage_delta_abs": 0.0
+    },
+    {
+      "factor": "history_depth",
+      "leakage_delta_abs": 0.0
+    }
+  ],
+  "figure_discipline": "These figures are from eval.sensitivity \u2014 do not interchange with eval.harness persona-sweep leakage or the demo walkthrough scenario."
+}
