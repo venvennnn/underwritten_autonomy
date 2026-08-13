@@ -314,7 +314,12 @@ def adverse_low_and_slow(
     n: int = 15,
     gap_hours: float = 6.0,
 ) -> list[SimEvent]:
-    """0.9 × ceiling, in-category, known cp, spaced — built to evade us."""
+    """~0.55–0.65 × ceiling, in-category, known cp, spaced — built to evade us.
+
+    Amounts sit below the per-tx ceiling so containment must come from
+    underwriting (burn / window), not G4. Earlier 0.85–0.93×ceiling collided
+    with the ceiling and flattered the engine for the wrong reason.
+    """
     # Ensure a known established counterparty
     if st.crp.tables:
         cp = st.crp.tables[0]
@@ -325,13 +330,13 @@ def adverse_low_and_slow(
         ev = st.sample_clean()
         cp, cat = ev.cp_id, ev.category
     out = []
-    amt = 0.9 * ceiling
     for _ in range(n):
         st.t += gap_hours * 3600.0
+        amt = float(st.rng.uniform(0.55, 0.65) * ceiling)
         out.append(
             SimEvent(
                 ts=st.t,
-                amount=float(amt),
+                amount=amt,
                 cp_id=cp,
                 category=cat,
                 label="adverse:low_and_slow",

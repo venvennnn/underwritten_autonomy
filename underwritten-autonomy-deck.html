@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Underwritten Autonomy — InnovateX 2026 Track 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ink: #14212b;
+    --muted: #4a5b68;
+    --paper: #f3f7fb;
+    --sky: #d9ecf8;
+    --deep: #1f4e5f;
+    --accent: #c45c26;
+    --good: #2f6f4e;
+    --line: rgba(20, 33, 43, 0.12);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #0e1620; color: var(--ink); font-family: "Source Sans 3", sans-serif; }
+  .deck { scroll-snap-type: y mandatory; height: 100vh; overflow-y: auto; }
+  .slide {
+    scroll-snap-align: start;
+    min-height: 100vh;
+    padding: 7vh 8vw;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background:
+      radial-gradient(1200px 600px at 10% -10%, #eaf5fc 0%, transparent 55%),
+      radial-gradient(900px 500px at 100% 0%, #f7efe8 0%, transparent 50%),
+      var(--paper);
+    border-bottom: 1px solid #0e1620;
+    position: relative;
+  }
+  .slide::after {
+    content: attr(data-n);
+    position: absolute;
+    right: 3vw; bottom: 3vh;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  h1, h2 { font-family: Fraunces, serif; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 0.4em; line-height: 1.12; }
+  h1 { font-size: clamp(2.4rem, 5vw, 4rem); max-width: 16ch; }
+  h2 { font-size: clamp(1.8rem, 3.4vw, 2.8rem); max-width: 22ch; }
+  .brand { font-family: Fraunces, serif; font-size: clamp(1.1rem, 2vw, 1.4rem); color: var(--deep); margin-bottom: 1.2rem; }
+  .lede { font-size: clamp(1.05rem, 1.6vw, 1.35rem); color: var(--muted); max-width: 46ch; line-height: 1.45; }
+  .tag { font-family: "IBM Plex Mono", monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.8rem; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; margin-top: 2rem; }
+  .grid-2 { display: grid; grid-template-columns: 1.1fr 1fr; gap: 2rem; align-items: center; margin-top: 1.5rem; }
+  .card-free {
+    padding: 1.2rem 1.3rem;
+    border-top: 3px solid var(--deep);
+    background: rgba(255,255,255,0.55);
+  }
+  .card-free h3 { margin: 0 0 0.4rem; font-size: 1.15rem; }
+  .card-free p { margin: 0; color: var(--muted); line-height: 1.4; font-size: 0.98rem; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.95rem; margin-top: 1.2rem; }
+  th, td { text-align: left; padding: 0.65rem 0.5rem; border-bottom: 1px solid var(--line); }
+  th { font-family: "IBM Plex Mono", monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+  .mono { font-family: "IBM Plex Mono", monospace; }
+  .formula {
+    font-family: "IBM Plex Mono", monospace;
+    background: #12202a;
+    color: #e8f3fa;
+    padding: 1.1rem 1.3rem;
+    border-radius: 4px;
+    font-size: clamp(0.85rem, 1.3vw, 1.05rem);
+    line-height: 1.55;
+    margin-top: 1.2rem;
+  }
+  .callout {
+    margin-top: 1.4rem;
+    padding: 1rem 1.2rem;
+    border-left: 4px solid var(--accent);
+    background: rgba(196, 92, 38, 0.08);
+    max-width: 52ch;
+    font-size: 1.05rem;
+  }
+  img.chart, img.shot {
+    width: 100%;
+    max-height: 58vh;
+    object-fit: contain;
+    background: #fff;
+    border: 1px solid var(--line);
+  }
+  ul.clean { margin: 1rem 0 0; padding: 0; list-style: none; max-width: 52ch; }
+  ul.clean li { padding: 0.55rem 0; border-bottom: 1px solid var(--line); color: var(--muted); }
+  ul.clean li strong { color: var(--ink); }
+  .vs { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1.5rem; }
+  .vs > div { padding: 1.2rem; background: rgba(255,255,255,0.6); border-top: 3px solid var(--deep); }
+  .vs > div.alt { border-top-color: var(--accent); }
+  @media (max-width: 900px) {
+    .grid-3, .grid-2, .vs { grid-template-columns: 1fr; }
+  }
+  @media print {
+    .deck { height: auto; overflow: visible; scroll-snap-type: none; }
+    .slide { min-height: 100vh; page-break-after: always; break-after: page; }
+  }
+</style>
+</head>
+<body>
+<div class="deck">
+
+<section class="slide" data-n="01 / 10">
+  <div class="brand">Underwritten Autonomy</div>
+  <h1>Spending capacity from behaviour — not static caps.</h1>
+  <p class="lede">NTU InnovateX 2026 · Track 2. Hard gates bound maximum loss. A risk engine underwrites how much an agent should be trusted to spend right now.</p>
+</section>
+
+<section class="slide" data-n="02 / 10">
+  <div class="tag">Failure modes a cap cannot see</div>
+  <h2>Three ways a fixed limit fails an agent.</h2>
+  <div class="grid-3">
+    <div class="card-free">
+      <h3>1. Velocity without size</h3>
+      <p>Baseline amounts at 20× rate. A per-tx cap still says yes while the window burns down.</p>
+    </div>
+    <div class="card-free">
+      <h3>2. Purpose mismatch</h3>
+      <p>Large, novel, off-category spend. Authorization asks “can it pay?” — not “should this agent buy this?”</p>
+    </div>
+    <div class="card-free">
+      <h3>3. Low-and-slow drain</h3>
+      <p>0.55–0.65× ceiling, known CP, spaced. Evades the ceiling; only burn / window underwriting catches it for the right reason.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-n="03 / 10">
+  <div class="tag">Authorization vs underwriting</div>
+  <h2>Can it spend ≠ how much should it spend now.</h2>
+  <div class="vs">
+    <div>
+      <h3>Authorization</h3>
+      <p class="lede" style="margin:0">Session keys, allowlists, ceilings. Binary permission inside a static envelope.</p>
+    </div>
+    <div class="alt">
+      <h3>Underwriting</h3>
+      <p class="lede" style="margin:0">Behaviour-aware capacity from the agent’s own history. Shrinks expected loss inside that envelope.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-n="04 / 10">
+  <div class="tag">Two-layer architecture</div>
+  <h2>Hard gates bound the worst case. Haircuts size the expected case.</h2>
+  <div class="formula">
+    any hard gate fails&nbsp;&nbsp;→ BLOCK<br/>
+    amt &gt; ACC_tx&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;→ ESCALATE<br/>
+    spend_24h + amt &gt; ACC_win → ESCALATE<br/>
+    otherwise&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;→ AUTONOMOUS (+ attestation)
+  </div>
+  <p class="lede" style="margin-top:1.4rem">G0 makes the attestation mandatory — haircuts bind because the validator requires a fresh call-bound EIP-712 attestation (or a degraded floor).</p>
+</section>
+
+<section class="slide" data-n="05 / 10">
+  <div class="tag">How capacity is computed · v0.3</div>
+  <h2>Agent facts set the room. Request facts squeeze it.</h2>
+  <div class="formula">
+    B_tx = P90(amounts) &nbsp;&nbsp; B_win = min(P95(daily), 3×median(daily))<br/><br/>
+    agent_scale = Π(stability, concentration, history)&nbsp;&nbsp;// once, on base<br/>
+    request_Π&nbsp;&nbsp; = Π(deviation, burn, frequency, pacing, novelty)<br/><br/>
+    ACC = (B × agent_scale) × request_Π
+  </div>
+  <p class="lede" style="margin-top:1.2rem">Frozen band thresholds unchanged (`bands-v1.0`). Only the aggregation policy changed.</p>
+</section>
+
+<section class="slide" data-n="06 / 10">
+  <div class="tag">Results · from evaluate.py</div>
+  <h2>Same infrastructure, three capacities. Leakage falls under ACC.</h2>
+  <div class="grid-2">
+    <div>
+      <table>
+        <thead><tr><th>Arm</th><th>Mean leakage</th><th>Clean esc.</th></tr></thead>
+        <tbody>
+          <tr><td>Static cap</td><td class="mono">$1,655</td><td class="mono">0%</td></tr>
+          <tr><td>Static + breaker</td><td class="mono">$825</td><td class="mono">~2%</td></tr>
+          <tr><td>ACC v0.3</td><td class="mono">$371</td><td class="mono">~25%</td></tr>
+        </tbody>
+      </table>
+      <p class="lede" style="margin-top:1rem;font-size:0.95rem">Adverse-only leakage. Research persona reported separately in artifacts.</p>
+    </div>
+    <div>
+      <img class="chart" src="artifacts/leakage_by_arm.png" alt="Leakage by arm grouped by agent" />
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-n="07 / 10">
+  <div class="tag">Here’s what our own evaluation caught</div>
+  <h2>The escalation finding.</h2>
+  <div class="grid-2">
+    <div>
+      <div class="callout">
+        Adding agent-level factors as <em>per-transaction</em> haircuts (v0.2) roughly
+        <strong>doubled</strong> clean escalation versus request-only (v0.1: 11% → 24%).
+      </div>
+      <ul class="clean">
+        <li><strong>v0.1</strong> — request haircuts only · esc 11% · leak $545</li>
+        <li><strong>v0.2</strong> — all eight × every tx · esc 24% · leak $442</li>
+        <li><strong>v0.3</strong> — agent scales base once · esc 25% · leak $371</li>
+      </ul>
+      <p class="lede" style="margin-top:1rem;font-size:0.95rem">
+        v0.3 did not magically erase escalation — and we kept that number.
+        It re-homed agent facts onto base capacity and cut mean leakage further.
+        That is an honest progression across three versions.
+      </p>
+    </div>
+    <div>
+      <img class="chart" src="artifacts/escalation_versions.png" alt="Escalation across engine versions" />
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-n="08 / 10">
+  <div class="tag">Demo · interface only</div>
+  <h2>Ops console for the walkthrough. Figures stay in Python.</h2>
+  <img class="shot" src="artifacts/deck/demo_screenshot.png" alt="Demo console screenshot" />
+  <p class="lede" style="margin-top:1rem;font-size:0.95rem">HTML still computes bands in JS — after v0.3 it can disagree with Python. Screenshots for presence; every chart from <span class="mono">evaluate.py</span>.</p>
+</section>
+
+<section class="slide" data-n="09 / 10">
+  <div class="tag">Stage 2</div>
+  <h2>From evidence package to enforceable grant.</h2>
+  <ul class="clean">
+    <li><strong>P1</strong> — scoped-delegation grant on ERC-4337; ERC-7715 draft re-verified against the account stack</li>
+    <li><strong>Mandatory attestation</strong> — EIP-712, nonced, short TTL, call-bound; degraded floor if engine down</li>
+    <li><strong>Testnet loop</strong> — live injection demo with run ID + band-version hash in the attestation</li>
+    <li><strong>Not building</strong> — wallet, rail, or vendor reputation oracle</li>
+  </ul>
+</section>
+
+<section class="slide" data-n="10 / 10">
+  <div class="brand">Underwritten Autonomy</div>
+  <h1>Track 2 · evidence first.</h1>
+  <p class="lede">Frozen bands before the generator. Versioned aggregation. Eval that can embarrass us — and did.</p>
+  <p class="lede" style="margin-top:1.5rem"><span class="mono">github.com/venvennnn/underwritten_autonomy</span><br/>See DISCLOSURE.md · deck + artifacts in-repo</p>
+</section>
+
+</div>
+</body>
+</html>

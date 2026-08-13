@@ -1,0 +1,20 @@
+[
+  {
+    "version": "0.1",
+    "escalation": 0.1098,
+    "leakage_mean": 544.8,
+    "autonomy": 0.8747
+  },
+  {
+    "version": "0.2",
+    "escalation": 0.2358,
+    "leakage_mean": 442.23,
+    "autonomy": 0.7488
+  },
+  {
+    "version": "0.3",
+    "escalation": 0.2472,
+    "leakage_mean": 370.57,
+    "autonomy": 0.7374
+  }
+]
