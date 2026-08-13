@@ -26,7 +26,7 @@ Underwritten Autonomy computes each agent's spending capacity from its own obser
 
 ---
 
-## 3. Sponsor context
+## 3. Sponsor and market context
 
 SNZ Holding's founder Haihua Shi is Co-Chair of NTU-CCTF, alongside Chair Vitalik Buterin. SNZ and NTU-CCTF jointly published *Top 10 Blockchain Industry Trends for 2026*, whose framing maps onto this project directly:
 
@@ -36,9 +36,26 @@ SNZ Holding's founder Haihua Shi is Co-Chair of NTU-CCTF, alongside Chair Vitali
 
 > **Action before submission:** read the actual report and cite it in the deck. Do not paraphrase a thesis SNZ never wrote — the co-chair may be in the room.
 
+### The rail exists; the underwriting doesn't
+
+AIsa (NTU InnovateX sponsor; $6.5M seed co-led by Alibaba and Tribe Capital, July 2026) operates a
+live per-call payment rail for agents — 1,000+ paid APIs behind one key, settling in USDC via Circle
+Nanopayments and the Machine Payments Protocol over HTTP 402. Their published FAQ includes
+*"Can I set budgets for agents?"* — that is, a per-call cap.
+
+**The rail is being built now. Nobody is underwriting what moves across it.**
+
+This is not a hypothetical market. Agent-initiated payment infrastructure is funded, shipped, and
+settling transactions today, and every implementation gates spend the same way: a fixed number,
+checked one transaction at a time.
+
+*Note: we do not integrate AIsa. The system is rail-agnostic by design — see §7.*
+
 ---
 
 ## 4. Problem
+
+Agent payment rails are in production today. Every one of them gates spend with a cap.
 
 An agent is given a wallet and a number. A human picked the number, usually round, usually once. From that moment it is wrong in both directions, and blind to the fact that the agent's spending is driven by an input stream an attacker can write to.
 
@@ -114,6 +131,18 @@ Verdicts `AUTONOMOUS` / `ESCALATE` / `BLOCK` are produced off-chain; only an `AU
 ### Degraded-mode floor
 
 If the risk engine is unreachable, transactions **below a conservative floor** (default: **15% of `per_tx_ceiling`**) may execute on hard gates alone. Anything at or above the floor **requires a live attestation**. This preserves principle 1 — engine down means "static limit," never "unbounded," never "everything blocked."
+
+### Position in the stack
+
+| Layer | Examples | Function |
+|---|---|---|
+| Execution rail | AIsa, x402, MPP, Circle Nanopayments | Moves the money |
+| Authority envelope | ERC-4337 smart account + ERC-7715 grant | Bounds what *can* be spent |
+| **Underwriting** | **this project** | **Sizes what *should* be spent, right now** |
+
+We sit between the rail and the treasury and are **rail-agnostic by design**: the risk engine consumes
+transaction metadata and emits an attestation, and does not care which rail settles the payment. Any
+rail that can present a target, amount, and counterparty can be underwritten.
 
 ### Objects
 
@@ -369,6 +398,7 @@ Interactive `τ`; multi-agent fleet with cross-agent concentration; override fee
 
 ### Non-goals
 Not building: a wallet, a treasury manager, accounting integrations, fiat rails, or counterparty reputation oracles. **Counterparty scoring uses endogenous history only** — wallet age and on-chain reputation are sybil-able and would be a weak limb on a strong argument. VendorAllowlist is an issuance allowlist, not a reputation oracle.
+- Not building a payment rail, an API marketplace, or a settlement network. We underwrite exposure on rails that already exist.
 
 ---
 
@@ -435,6 +465,7 @@ Not building: a wallet, a treasury manager, accounting integrations, fiat rails,
 | Counterfactual flatters us | It counts adverse traffic only. State this in the caption before a judge finds it. |
 | "Why is this Track 2?" | §7a: without the agent, the product works on one hand-authored allowlist; with it, any grant expressible in plain language. G3 is linguistic at issuance. |
 | "You picked cutoffs arbitrarily" | Band sensitivity study (±25% cutoffs): leakage/escalation as a band; factors that don't move the needle are cut candidates. |
+| "Isn't this AIsa's problem to solve?" | Per-call budgets are a *cap* — a fixed number checked per transaction. We compute *capacity* from observed behaviour and recompute it on every request. Complementary layers: they move the money, we size the exposure. |
 
 ---
 
