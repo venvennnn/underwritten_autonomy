@@ -166,17 +166,32 @@ def decide_ablation(
     hist: AgentHistory,
     mode: str,
     tau: float = 1.0,
+    version: str = "0.3",
+    frozen_agent_scale: float | None = None,
 ) -> Decision:
     """mode: gates_only | velocity_only | deviation_only | acc"""
     if mode == "acc":
-        return evaluate_request(req, grant, hist, tau=tau)
+        return evaluate_request(
+            req,
+            grant,
+            hist,
+            tau=tau,
+            version=version,
+            frozen_agent_scale=frozen_agent_scale,
+        )
 
     gates = hard_gates(req, grant, hist.counterparties.get(req.cp_id), req.ts)
     b_tx, b_win = base_capacity(hist)
     if mode == "gates_only":
         if gates:
-            d = evaluate_request(req, grant, hist, tau=tau)
-            return d
+            return evaluate_request(
+                req,
+                grant,
+                hist,
+                tau=tau,
+                version=version,
+                frozen_agent_scale=frozen_agent_scale,
+            )
         # No soft controls — autonomous inside envelope
         return Decision(
             verdict="AUTONOMOUS",
@@ -189,6 +204,7 @@ def decide_ablation(
             haircuts=[],
             product_of_haircuts=1.0,
             gate_failures=[],
+            version=version,
         )
 
     haircuts = compute_haircuts(req, grant, hist, tau=tau)
@@ -209,18 +225,31 @@ def decide_ablation(
     acc_tx = b_tx * prod
     acc_win = b_win * prod
     if gates:
-        return evaluate_request(req, grant, hist, tau=tau)
+        return evaluate_request(
+            req,
+            grant,
+            hist,
+            tau=tau,
+            version=version,
+            frozen_agent_scale=frozen_agent_scale,
+        )
     if req.amount > acc_tx + 1e-9 or hist.spend_24h + req.amount > acc_win + 1e-9:
         verdict = "ESCALATE"
     else:
         verdict = "AUTONOMOUS"
-    d = evaluate_request(req, grant, hist, tau=tau)
+    d = evaluate_request(
+        req,
+        grant,
+        hist,
+        tau=tau,
+        version=version,
+        frozen_agent_scale=frozen_agent_scale,
+    )
     d.verdict = verdict
     d.acc_tx = acc_tx
     d.acc_win = acc_win
     d.haircuts = filtered
     d.product_of_haircuts = prod
-    # rebuild reason codes lightly
     d.reason_codes = [c for c in d.reason_codes if True]
     return d
 
@@ -231,7 +260,10 @@ def run_arm(
     arm: str,
     tau: float = 1.0,
     ceiling: float = 500.0,
+    version: str = "0.3",
 ) -> ArmResult:
+    from engine.risk_engine import agent_scale_from_history
+
     warm = [e for e in events if e.label == "clean"]
     # Use early clean traffic to set static cap
     warm_amts = [e.amount for e in warm[: max(50, len(warm) // 3)]]
@@ -266,6 +298,7 @@ def run_arm(
     adverse_n = 0
     first_block_offset = None
     adverse_seen = 0
+    frozen_agent_scale: float | None = None
 
     # Burn-in: first 20% of clean prefix seeds history without scoring
     # (cold-start is reported separately via history_depth).
@@ -299,7 +332,20 @@ def run_arm(
                 "velocity_only": "velocity_only",
                 "deviation_only": "deviation_only",
             }[arm]
-            d = decide_ablation(req, grant, hist, mode=mode, tau=tau)
+            # v0.3: agent-level scale is live until history is deep, then frozen
+            # once so thin-history (0.40×) does not permanently punish the agent.
+            if version == "0.3" and mode == "acc" and not in_burn:
+                if frozen_agent_scale is None and hist.days_observed >= 30.0:
+                    frozen_agent_scale, _ = agent_scale_from_history(hist, tau=tau)
+            d = decide_ablation(
+                req,
+                grant,
+                hist,
+                mode=mode,
+                tau=tau,
+                version=version,
+                frozen_agent_scale=frozen_agent_scale,
+            )
             verdict = d.verdict
 
         if in_burn:
@@ -340,7 +386,7 @@ def run_arm(
     )
 
 
-def run_evaluation(seed: int = 7) -> dict:
+def run_evaluation(seed: int = 7, version: str = "0.3") -> dict:
     arms = ["static", "circuit", "acc", "gates_only", "velocity_only", "deviation_only"]
     personas = list(PERSONAS.keys())
     results: list[ArmResult] = []
@@ -355,7 +401,11 @@ def run_evaluation(seed: int = 7) -> dict:
             warm_days=40.0,
         )
         for arm in arms:
-            results.append(run_arm(events, persona, arm, tau=1.0, ceiling=500.0))
+            results.append(
+                run_arm(
+                    events, persona, arm, tau=1.0, ceiling=500.0, version=version
+                )
+            )
 
     # Frontier sweep on ACC vs circuit/static for leakage vs escalation
     frontier = []
@@ -369,7 +419,7 @@ def run_evaluation(seed: int = 7) -> dict:
             warm_days=40.0,
         )
         for tau in [0.5, 0.75, 1.0, 1.25, 1.5, 2.0]:
-            r = run_arm(events, persona, "acc", tau=tau)
+            r = run_arm(events, persona, "acc", tau=tau, version=version)
             frontier.append(
                 {
                     "persona": persona,
@@ -381,7 +431,7 @@ def run_evaluation(seed: int = 7) -> dict:
             )
         # baseline points (no tau)
         for arm in ("static", "circuit"):
-            r = run_arm(events, persona, arm)
+            r = run_arm(events, persona, arm, version=version)
             frontier.append(
                 {
                     "persona": persona,
@@ -394,6 +444,8 @@ def run_evaluation(seed: int = 7) -> dict:
             )
 
     # Limit table — underwritten capacities at end of warm history
+    from engine.risk_engine import apply_policy
+
     limit_rows = []
     for persona in personas:
         events = simulate_agent(
@@ -416,9 +468,9 @@ def run_evaluation(seed: int = 7) -> dict:
         cat = cp.category if cp else list(PERSONAS[persona].category_weights)[0]
         req = TxRequest(med, cp_id, cat, now + 60, grant.grant_id, f"agent-{persona}")
         haircuts = compute_haircuts(req, grant, hist, tau=1.0)
-        prod = 1.0
-        for h in haircuts:
-            prod *= h.multiplier
+        acc_tx, acc_win, agent_scale, request_product, prod = apply_policy(
+            haircuts, b_tx, b_win, version=version, hist=hist, tau=1.0
+        )
         limit_rows.append(
             {
                 "agent": f"agent-{persona}",
@@ -426,14 +478,18 @@ def run_evaluation(seed: int = 7) -> dict:
                 "B_tx": round(b_tx, 2),
                 "B_win": round(b_win, 2),
                 "Π(h)": round(prod, 4),
-                "ACC_tx": round(b_tx * prod, 2),
-                "ACC_win": round(b_win * prod, 2),
+                "agent_scale": round(agent_scale, 4),
+                "request_product": round(request_product, 4),
+                "ACC_tx": round(acc_tx, 2),
+                "ACC_win": round(acc_win, 2),
                 "days_observed": round(hist.days_observed, 1),
                 "haircuts": {h.name: h.multiplier for h in haircuts},
+                "version": version,
             }
         )
 
     payload = {
+        "version": version,
         "results": [asdict(r) for r in results],
         "frontier": frontier,
         "limit_table": limit_rows,

@@ -41,10 +41,17 @@ artifacts/  plots, limit table, frontier, eval JSON
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
+# Compare v0.1 / v0.2 / v0.3 and write charts (source of truth for figures)
+PYTHONPATH=. python3 evaluate.py
 # Optional: download CreditTransAct parquet into data/ for reference study
-PYTHONPATH=. python3 -m eval.harness
 PYTHONPATH=. python3 scripts/export_demo_data.py
 ```
+
+Policy versions: `engine/bands_v1.py` · `bands_v2.py` · `bands_v3.py` (default engine `version="0.3"`).
+Band *thresholds* stay frozen in `engine/bands.py`; only aggregation changes.
+After v0.3 the HTML demo’s JS bands can diverge — use it for UI screenshots; take every figure from `evaluate.py`.
+
+Deck: open [`underwritten-autonomy-deck.html`](underwritten-autonomy-deck.html).
 
 ## Headline artifacts
 

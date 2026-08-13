@@ -1,201 +1,202 @@
 {
+  "version": "0.3",
   "results": [
     {
       "arm": "static",
       "persona": "procurement",
-      "leakage": 2644.5039814013753,
-      "containment_txs": 27.0,
+      "leakage": 2484.264253871902,
+      "containment_txs": 12.0,
       "escalation_rate_clean": 0.0,
-      "autonomy_rate_clean": 0.8960573476702509,
-      "adverse_released": 2644.5039814013753,
-      "clean_n": 558,
+      "autonomy_rate_clean": 0.8747795414462081,
+      "adverse_released": 2484.264253871902,
+      "clean_n": 567,
       "adverse_n": 54
     },
     {
       "arm": "circuit",
       "persona": "procurement",
-      "leakage": 1201.4427416943586,
-      "containment_txs": 27.0,
-      "escalation_rate_clean": 0.0967741935483871,
-      "autonomy_rate_clean": 0.7992831541218638,
-      "adverse_released": 1201.4427416943586,
-      "clean_n": 558,
+      "leakage": 675.5096106572906,
+      "containment_txs": 12.0,
+      "escalation_rate_clean": 0.047619047619047616,
+      "autonomy_rate_clean": 0.8271604938271605,
+      "adverse_released": 675.5096106572906,
+      "clean_n": 567,
       "adverse_n": 54
     },
     {
       "arm": "acc",
       "persona": "procurement",
-      "leakage": 447.62961241579933,
-      "containment_txs": 4.0,
-      "escalation_rate_clean": 0.23835125448028674,
-      "autonomy_rate_clean": 0.5913978494623656,
-      "adverse_released": 447.62961241579933,
-      "clean_n": 558,
-      "adverse_n": 54
-    },
-    {
-      "arm": "gates_only",
-      "persona": "procurement",
-      "leakage": 7445.033659060487,
-      "containment_txs": 4.0,
-      "escalation_rate_clean": 0.0,
-      "autonomy_rate_clean": 0.8297491039426523,
-      "adverse_released": 7445.033659060487,
-      "clean_n": 558,
-      "adverse_n": 54
-    },
-    {
-      "arm": "velocity_only",
-      "persona": "procurement",
-      "leakage": 447.62961241579933,
-      "containment_txs": 4.0,
-      "escalation_rate_clean": 0.08781362007168458,
-      "autonomy_rate_clean": 0.7419354838709677,
-      "adverse_released": 447.62961241579933,
-      "clean_n": 558,
-      "adverse_n": 54
-    },
-    {
-      "arm": "deviation_only",
-      "persona": "procurement",
-      "leakage": 2045.0336590604863,
-      "containment_txs": 4.0,
-      "escalation_rate_clean": 0.08422939068100359,
-      "autonomy_rate_clean": 0.7455197132616488,
-      "adverse_released": 2045.0336590604863,
-      "clean_n": 558,
-      "adverse_n": 54
-    },
-    {
-      "arm": "static",
-      "persona": "research",
-      "leakage": 1854.3072679142504,
-      "containment_txs": 6.0,
-      "escalation_rate_clean": 0.0,
-      "autonomy_rate_clean": 0.8504464285714286,
-      "adverse_released": 1854.3072679142504,
-      "clean_n": 448,
-      "adverse_n": 54
-    },
-    {
-      "arm": "circuit",
-      "persona": "research",
-      "leakage": 1854.3072679142504,
-      "containment_txs": 6.0,
-      "escalation_rate_clean": 0.0,
-      "autonomy_rate_clean": 0.8504464285714286,
-      "adverse_released": 1854.3072679142504,
-      "clean_n": 448,
-      "adverse_n": 54
-    },
-    {
-      "arm": "acc",
-      "persona": "research",
-      "leakage": 385.18753268021004,
-      "containment_txs": 17.0,
-      "escalation_rate_clean": 0.18973214285714285,
-      "autonomy_rate_clean": 0.7901785714285714,
-      "adverse_released": 385.18753268021004,
-      "clean_n": 448,
-      "adverse_n": 54
-    },
-    {
-      "arm": "gates_only",
-      "persona": "research",
-      "leakage": 7757.622498912835,
-      "containment_txs": 17.0,
-      "escalation_rate_clean": 0.0,
-      "autonomy_rate_clean": 0.9799107142857143,
-      "adverse_released": 7757.622498912835,
-      "clean_n": 448,
-      "adverse_n": 54
-    },
-    {
-      "arm": "velocity_only",
-      "persona": "research",
-      "leakage": 945.8403004144542,
-      "containment_txs": 17.0,
-      "escalation_rate_clean": 0.06919642857142858,
-      "autonomy_rate_clean": 0.9107142857142857,
-      "adverse_released": 945.8403004144542,
-      "clean_n": 448,
-      "adverse_n": 54
-    },
-    {
-      "arm": "deviation_only",
-      "persona": "research",
-      "leakage": 1386.585881373114,
-      "containment_txs": 17.0,
-      "escalation_rate_clean": 0.13169642857142858,
-      "autonomy_rate_clean": 0.8482142857142857,
-      "adverse_released": 1386.585881373114,
-      "clean_n": 448,
-      "adverse_n": 54
-    },
-    {
-      "arm": "static",
-      "persona": "micro_ops",
-      "leakage": 299.9750263965863,
-      "containment_txs": 5.0,
-      "escalation_rate_clean": 0.0,
-      "autonomy_rate_clean": 0.9097077244258872,
-      "adverse_released": 299.9750263965863,
-      "clean_n": 1916,
-      "adverse_n": 54
-    },
-    {
-      "arm": "circuit",
-      "persona": "micro_ops",
-      "leakage": 299.9750263965863,
-      "containment_txs": 5.0,
-      "escalation_rate_clean": 0.0005219206680584551,
-      "autonomy_rate_clean": 0.9091858037578288,
-      "adverse_released": 299.9750263965863,
-      "clean_n": 1916,
-      "adverse_n": 54
-    },
-    {
-      "arm": "acc",
-      "persona": "micro_ops",
-      "leakage": 106.95528625927503,
+      "leakage": 310.4093616676048,
       "containment_txs": 31.0,
-      "escalation_rate_clean": 0.21085594989561587,
-      "autonomy_rate_clean": 0.7891440501043842,
-      "adverse_released": 106.95528625927503,
-      "clean_n": 1916,
+      "escalation_rate_clean": 0.2698412698412698,
+      "autonomy_rate_clean": 0.7301587301587301,
+      "adverse_released": 310.4093616676048,
+      "clean_n": 567,
       "adverse_n": 54
     },
     {
       "arm": "gates_only",
-      "persona": "micro_ops",
-      "leakage": 5843.964781557872,
+      "persona": "procurement",
+      "leakage": 6347.505457470004,
       "containment_txs": 31.0,
       "escalation_rate_clean": 0.0,
       "autonomy_rate_clean": 1.0,
-      "adverse_released": 5843.964781557872,
-      "clean_n": 1916,
+      "adverse_released": 6347.505457470004,
+      "clean_n": 567,
+      "adverse_n": 54
+    },
+    {
+      "arm": "velocity_only",
+      "persona": "procurement",
+      "leakage": 310.4093616676048,
+      "containment_txs": 31.0,
+      "escalation_rate_clean": 0.11992945326278659,
+      "autonomy_rate_clean": 0.8800705467372134,
+      "adverse_released": 310.4093616676048,
+      "clean_n": 567,
+      "adverse_n": 54
+    },
+    {
+      "arm": "deviation_only",
+      "persona": "procurement",
+      "leakage": 1321.7600350440568,
+      "containment_txs": 31.0,
+      "escalation_rate_clean": 0.1164021164021164,
+      "autonomy_rate_clean": 0.8835978835978836,
+      "adverse_released": 1321.7600350440568,
+      "clean_n": 567,
+      "adverse_n": 54
+    },
+    {
+      "arm": "static",
+      "persona": "research",
+      "leakage": 2142.707237389485,
+      "containment_txs": 6.0,
+      "escalation_rate_clean": 0.0,
+      "autonomy_rate_clean": 0.8312958435207825,
+      "adverse_released": 2142.707237389485,
+      "clean_n": 409,
+      "adverse_n": 54
+    },
+    {
+      "arm": "circuit",
+      "persona": "research",
+      "leakage": 1571.929373512676,
+      "containment_txs": 6.0,
+      "escalation_rate_clean": 0.0,
+      "autonomy_rate_clean": 0.8312958435207825,
+      "adverse_released": 1571.929373512676,
+      "clean_n": 409,
+      "adverse_n": 54
+    },
+    {
+      "arm": "acc",
+      "persona": "research",
+      "leakage": 736.3352050365995,
+      "containment_txs": 31.0,
+      "escalation_rate_clean": 0.23471882640586797,
+      "autonomy_rate_clean": 0.7188264058679706,
+      "adverse_released": 736.3352050365995,
+      "clean_n": 409,
+      "adverse_n": 54
+    },
+    {
+      "arm": "gates_only",
+      "persona": "research",
+      "leakage": 7077.635222570738,
+      "containment_txs": 31.0,
+      "escalation_rate_clean": 0.0,
+      "autonomy_rate_clean": 0.9535452322738386,
+      "adverse_released": 7077.635222570738,
+      "clean_n": 409,
+      "adverse_n": 54
+    },
+    {
+      "arm": "velocity_only",
+      "persona": "research",
+      "leakage": 2196.9685508387765,
+      "containment_txs": 31.0,
+      "escalation_rate_clean": 0.05134474327628362,
+      "autonomy_rate_clean": 0.902200488997555,
+      "adverse_released": 2196.9685508387765,
+      "clean_n": 409,
+      "adverse_n": 54
+    },
+    {
+      "arm": "deviation_only",
+      "persona": "research",
+      "leakage": 1852.7072373894848,
+      "containment_txs": 31.0,
+      "escalation_rate_clean": 0.10268948655256724,
+      "autonomy_rate_clean": 0.8508557457212714,
+      "adverse_released": 1852.7072373894848,
+      "clean_n": 409,
+      "adverse_n": 54
+    },
+    {
+      "arm": "static",
+      "persona": "micro_ops",
+      "leakage": 338.15977196828277,
+      "containment_txs": 2.0,
+      "escalation_rate_clean": 0.0,
+      "autonomy_rate_clean": 0.9001046025104602,
+      "adverse_released": 338.15977196828277,
+      "clean_n": 1912,
+      "adverse_n": 54
+    },
+    {
+      "arm": "circuit",
+      "persona": "micro_ops",
+      "leakage": 228.4789405651157,
+      "containment_txs": 2.0,
+      "escalation_rate_clean": 0.0010460251046025104,
+      "autonomy_rate_clean": 0.8990585774058577,
+      "adverse_released": 228.4789405651157,
+      "clean_n": 1912,
+      "adverse_n": 54
+    },
+    {
+      "arm": "acc",
+      "persona": "micro_ops",
+      "leakage": 64.97748677021735,
+      "containment_txs": 31.0,
+      "escalation_rate_clean": 0.23692468619246862,
+      "autonomy_rate_clean": 0.7630753138075314,
+      "adverse_released": 64.97748677021735,
+      "clean_n": 1912,
+      "adverse_n": 54
+    },
+    {
+      "arm": "gates_only",
+      "persona": "micro_ops",
+      "leakage": 3957.3895793071397,
+      "containment_txs": 31.0,
+      "escalation_rate_clean": 0.0,
+      "autonomy_rate_clean": 1.0,
+      "adverse_released": 3957.3895793071397,
+      "clean_n": 1912,
       "adverse_n": 54
     },
     {
       "arm": "velocity_only",
       "persona": "micro_ops",
-      "leakage": 94.4334873827817,
+      "leakage": 64.97748677021735,
       "containment_txs": 31.0,
-      "escalation_rate_clean": 0.08977035490605428,
-      "autonomy_rate_clean": 0.9102296450939458,
-      "adverse_released": 94.4334873827817,
-      "clean_n": 1916,
+      "escalation_rate_clean": 0.10460251046025104,
+      "autonomy_rate_clean": 0.895397489539749,
+      "adverse_released": 64.97748677021735,
+      "clean_n": 1912,
       "adverse_n": 54
     },
     {
       "arm": "deviation_only",
       "persona": "micro_ops",
-      "leakage": 280.01441426949987,
+      "leakage": 259.7290496462617,
       "containment_txs": 31.0,
-      "escalation_rate_clean": 0.08977035490605428,
-      "autonomy_rate_clean": 0.9102296450939458,
-      "adverse_released": 280.01441426949987,
-      "clean_n": 1916,
+      "escalation_rate_clean": 0.10460251046025104,
+      "autonomy_rate_clean": 0.895397489539749,
+      "adverse_released": 259.7290496462617,
+      "clean_n": 1912,
       "adverse_n": 54
     }
   ],
@@ -203,176 +204,176 @@
     {
       "persona": "procurement",
       "tau": 0.5,
-      "leakage": 113.35442770853075,
-      "escalation_rate_clean": 0.37521815008726006,
-      "autonomy_rate_clean": 0.42757417102966844
+      "leakage": 105.92647341091836,
+      "escalation_rate_clean": 0.5323741007194245,
+      "autonomy_rate_clean": 0.4676258992805755
     },
     {
       "persona": "procurement",
       "tau": 0.75,
-      "leakage": 344.70788841213846,
-      "escalation_rate_clean": 0.20418848167539266,
-      "autonomy_rate_clean": 0.5986038394415357
+      "leakage": 293.60962327962517,
+      "escalation_rate_clean": 0.2733812949640288,
+      "autonomy_rate_clean": 0.7266187050359713
     },
     {
       "persona": "procurement",
       "tau": 1.0,
-      "leakage": 514.5260955022561,
-      "escalation_rate_clean": 0.2094240837696335,
-      "autonomy_rate_clean": 0.5933682373472949
+      "leakage": 226.8890866910067,
+      "escalation_rate_clean": 0.289568345323741,
+      "autonomy_rate_clean": 0.710431654676259
     },
     {
       "persona": "procurement",
       "tau": 1.25,
-      "leakage": 621.920122456371,
-      "escalation_rate_clean": 0.2617801047120419,
-      "autonomy_rate_clean": 0.5410122164048866
+      "leakage": 356.4457298468774,
+      "escalation_rate_clean": 0.40827338129496404,
+      "autonomy_rate_clean": 0.591726618705036
     },
     {
       "persona": "procurement",
       "tau": 1.5,
-      "leakage": 387.5819401563406,
-      "escalation_rate_clean": 0.3019197207678883,
-      "autonomy_rate_clean": 0.5008726003490401
+      "leakage": 440.65831648560857,
+      "escalation_rate_clean": 0.4352517985611511,
+      "autonomy_rate_clean": 0.564748201438849
     },
     {
       "persona": "procurement",
       "tau": 2.0,
-      "leakage": 677.8384630418127,
-      "escalation_rate_clean": 0.35951134380453753,
-      "autonomy_rate_clean": 0.4432809773123909
+      "leakage": 670.6787199836339,
+      "escalation_rate_clean": 0.49280575539568344,
+      "autonomy_rate_clean": 0.5071942446043165
     },
     {
       "persona": "procurement",
       "tau": null,
       "arm": "static",
-      "leakage": 2541.8908472602034,
+      "leakage": 2237.2936555896176,
       "escalation_rate_clean": 0.0,
-      "autonomy_rate_clean": 0.8917975567190227
+      "autonomy_rate_clean": 0.9028776978417267
     },
     {
       "persona": "procurement",
       "tau": null,
       "arm": "circuit",
-      "leakage": 1584.919424551952,
-      "escalation_rate_clean": 0.0017452006980802793,
-      "autonomy_rate_clean": 0.8900523560209425
+      "leakage": 730.6583164856086,
+      "escalation_rate_clean": 0.030575539568345324,
+      "autonomy_rate_clean": 0.8723021582733813
     },
     {
       "persona": "research",
       "tau": 0.5,
-      "leakage": 133.84728287816228,
-      "escalation_rate_clean": 0.3294663573085847,
-      "autonomy_rate_clean": 0.6496519721577726
+      "leakage": 169.4350786525007,
+      "escalation_rate_clean": 0.25542168674698795,
+      "autonomy_rate_clean": 0.7060240963855422
     },
     {
       "persona": "research",
       "tau": 0.75,
-      "leakage": 298.8776917908003,
-      "escalation_rate_clean": 0.23665893271461716,
-      "autonomy_rate_clean": 0.7424593967517401
+      "leakage": 224.54776198326218,
+      "escalation_rate_clean": 0.1927710843373494,
+      "autonomy_rate_clean": 0.7686746987951807
     },
     {
       "persona": "research",
       "tau": 1.0,
-      "leakage": 633.8339784966125,
-      "escalation_rate_clean": 0.18329466357308585,
-      "autonomy_rate_clean": 0.7958236658932715
+      "leakage": 596.660159139342,
+      "escalation_rate_clean": 0.13734939759036144,
+      "autonomy_rate_clean": 0.8240963855421687
     },
     {
       "persona": "research",
       "tau": 1.25,
-      "leakage": 1058.8666039049237,
-      "escalation_rate_clean": 0.17865429234338748,
-      "autonomy_rate_clean": 0.8004640371229699
+      "leakage": 395.825528319482,
+      "escalation_rate_clean": 0.12530120481927712,
+      "autonomy_rate_clean": 0.8361445783132531
     },
     {
       "persona": "research",
       "tau": 1.5,
-      "leakage": 743.2861580995474,
-      "escalation_rate_clean": 0.18097447795823665,
-      "autonomy_rate_clean": 0.7981438515081206
+      "leakage": 704.3480880801968,
+      "escalation_rate_clean": 0.1108433734939759,
+      "autonomy_rate_clean": 0.8506024096385543
     },
     {
       "persona": "research",
       "tau": 2.0,
-      "leakage": 900.7642093629761,
-      "escalation_rate_clean": 0.19489559164733178,
-      "autonomy_rate_clean": 0.7842227378190255
+      "leakage": 761.7713703564764,
+      "escalation_rate_clean": 0.0963855421686747,
+      "autonomy_rate_clean": 0.8650602409638555
     },
     {
       "persona": "research",
       "tau": null,
       "arm": "static",
-      "leakage": 1566.8517712835853,
+      "leakage": 2153.377736279346,
       "escalation_rate_clean": 0.0,
-      "autonomy_rate_clean": 0.8167053364269141
+      "autonomy_rate_clean": 0.8771084337349397
     },
     {
       "persona": "research",
       "tau": null,
       "arm": "circuit",
-      "leakage": 1566.8517712835853,
+      "leakage": 1559.3354718571723,
       "escalation_rate_clean": 0.0,
-      "autonomy_rate_clean": 0.8167053364269141
+      "autonomy_rate_clean": 0.8771084337349397
     },
     {
       "persona": "micro_ops",
       "tau": 0.5,
-      "leakage": 30.39500090560316,
-      "escalation_rate_clean": 0.3460135487232934,
-      "autonomy_rate_clean": 0.6539864512767066
+      "leakage": 36.66197105580886,
+      "escalation_rate_clean": 0.395987328405491,
+      "autonomy_rate_clean": 0.604012671594509
     },
     {
       "persona": "micro_ops",
       "tau": 0.75,
-      "leakage": 91.79214181929075,
-      "escalation_rate_clean": 0.2256383533090151,
-      "autonomy_rate_clean": 0.7743616466909848
+      "leakage": 84.63384442354305,
+      "escalation_rate_clean": 0.21436114044350582,
+      "autonomy_rate_clean": 0.7856388595564942
     },
     {
       "persona": "micro_ops",
       "tau": 1.0,
-      "leakage": 107.17633863771502,
-      "escalation_rate_clean": 0.23606044815007818,
-      "autonomy_rate_clean": 0.7639395518499218
+      "leakage": 125.23316558685663,
+      "escalation_rate_clean": 0.23231256599788808,
+      "autonomy_rate_clean": 0.7676874340021119
     },
     {
       "persona": "micro_ops",
       "tau": 1.25,
-      "leakage": 163.8371986610877,
-      "escalation_rate_clean": 0.29129755080771236,
-      "autonomy_rate_clean": 0.7087024491922876
+      "leakage": 83.46835117031775,
+      "escalation_rate_clean": 0.3020063357972545,
+      "autonomy_rate_clean": 0.6979936642027456
     },
     {
       "persona": "micro_ops",
       "tau": 1.5,
-      "leakage": 135.5094616894669,
-      "escalation_rate_clean": 0.3293381969775925,
-      "autonomy_rate_clean": 0.6706618030224075
+      "leakage": 94.04638347570919,
+      "escalation_rate_clean": 0.3347412882787751,
+      "autonomy_rate_clean": 0.665258711721225
     },
     {
       "persona": "micro_ops",
       "tau": 2.0,
-      "leakage": 159.0627083907289,
-      "escalation_rate_clean": 0.3850964043772798,
-      "autonomy_rate_clean": 0.6149035956227201
+      "leakage": 137.2771026431309,
+      "escalation_rate_clean": 0.3986272439281943,
+      "autonomy_rate_clean": 0.6013727560718057
     },
     {
       "persona": "micro_ops",
       "tau": null,
       "arm": "static",
-      "leakage": 294.66828485784396,
+      "leakage": 350.95827521592685,
       "escalation_rate_clean": 0.0,
-      "autonomy_rate_clean": 0.8895257946847316
+      "autonomy_rate_clean": 0.9081309398099261
     },
     {
       "persona": "micro_ops",
       "tau": null,
       "arm": "circuit",
-      "leakage": 294.66828485784396,
-      "escalation_rate_clean": 0.0,
-      "autonomy_rate_clean": 0.8895257946847316
+      "leakage": 219.49783828672926,
+      "escalation_rate_clean": 0.0010559662090813093,
+      "autonomy_rate_clean": 0.9070749736008448
     }
   ],
   "limit_table": [
@@ -382,6 +383,8 @@
       "B_tx": 133.26,
       "B_win": 2124.35,
       "\u03a0(h)": 1.0,
+      "agent_scale": 1.0,
+      "request_product": 1.0,
       "ACC_tx": 133.26,
       "ACC_win": 2124.35,
       "days_observed": 40.1,
@@ -394,7 +397,8 @@
         "concentration": 1.0,
         "stability": 1.0,
         "history_depth": 1.0
-      }
+      },
+      "version": "0.3"
     },
     {
       "agent": "agent-research",
@@ -402,6 +406,8 @@
       "B_tx": 236.07,
       "B_win": 2598.73,
       "\u03a0(h)": 0.85,
+      "agent_scale": 0.85,
+      "request_product": 1.0,
       "ACC_tx": 200.66,
       "ACC_win": 2208.92,
       "days_observed": 40.1,
@@ -414,7 +420,8 @@
         "concentration": 1.0,
         "stability": 0.85,
         "history_depth": 1.0
-      }
+      },
+      "version": "0.3"
     },
     {
       "agent": "agent-micro_ops",
@@ -422,6 +429,8 @@
       "B_tx": 20.32,
       "B_win": 953.64,
       "\u03a0(h)": 1.0,
+      "agent_scale": 1.0,
+      "request_product": 1.0,
       "ACC_tx": 20.32,
       "ACC_win": 953.64,
       "days_observed": 40.0,
@@ -434,7 +443,8 @@
         "concentration": 1.0,
         "stability": 1.0,
         "history_depth": 1.0
-      }
+      },
+      "version": "0.3"
     }
   ],
   "notes": {

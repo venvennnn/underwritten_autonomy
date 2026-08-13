@@ -1,0 +1,115 @@
+{
+  "rows": [
+    {
+      "version": "0.1",
+      "persona": "procurement",
+      "leakage": 310.4093616676048,
+      "escalation_rate_clean": 0.12169312169312169,
+      "autonomy_rate_clean": 0.8783068783068783,
+      "clean_n": 567,
+      "adverse_n": 54
+    },
+    {
+      "version": "0.1",
+      "persona": "research",
+      "leakage": 1259.0274801903408,
+      "escalation_rate_clean": 0.10268948655256724,
+      "autonomy_rate_clean": 0.8508557457212714,
+      "clean_n": 409,
+      "adverse_n": 54
+    },
+    {
+      "version": "0.1",
+      "persona": "micro_ops",
+      "leakage": 64.97748677021735,
+      "escalation_rate_clean": 0.1051255230125523,
+      "autonomy_rate_clean": 0.8948744769874477,
+      "clean_n": 1912,
+      "adverse_n": 54
+    },
+    {
+      "version": "0.2",
+      "persona": "procurement",
+      "leakage": 310.4093616676048,
+      "escalation_rate_clean": 0.2698412698412698,
+      "autonomy_rate_clean": 0.7301587301587301,
+      "clean_n": 567,
+      "adverse_n": 54
+    },
+    {
+      "version": "0.2",
+      "persona": "research",
+      "leakage": 951.3036908003073,
+      "escalation_rate_clean": 0.20048899755501223,
+      "autonomy_rate_clean": 0.7530562347188264,
+      "clean_n": 409,
+      "adverse_n": 54
+    },
+    {
+      "version": "0.2",
+      "persona": "micro_ops",
+      "leakage": 64.97748677021735,
+      "escalation_rate_clean": 0.23692468619246862,
+      "autonomy_rate_clean": 0.7630753138075314,
+      "clean_n": 1912,
+      "adverse_n": 54
+    },
+    {
+      "version": "0.3",
+      "persona": "procurement",
+      "leakage": 310.4093616676048,
+      "escalation_rate_clean": 0.2698412698412698,
+      "autonomy_rate_clean": 0.7301587301587301,
+      "clean_n": 567,
+      "adverse_n": 54
+    },
+    {
+      "version": "0.3",
+      "persona": "research",
+      "leakage": 736.3352050365995,
+      "escalation_rate_clean": 0.23471882640586797,
+      "autonomy_rate_clean": 0.7188264058679706,
+      "clean_n": 409,
+      "adverse_n": 54
+    },
+    {
+      "version": "0.3",
+      "persona": "micro_ops",
+      "leakage": 64.97748677021735,
+      "escalation_rate_clean": 0.23692468619246862,
+      "autonomy_rate_clean": 0.7630753138075314,
+      "clean_n": 1912,
+      "adverse_n": 54
+    }
+  ],
+  "summary": [
+    {
+      "version": "0.1",
+      "label": "v0.1 request-only",
+      "escalation_rate_clean_mean": 0.10983604375274708,
+      "leakage_mean": 544.8047762093877,
+      "autonomy_rate_clean_mean": 0.8746790336718657
+    },
+    {
+      "version": "0.2",
+      "label": "v0.2 all \u00d7 per tx",
+      "escalation_rate_clean_mean": 0.23575165119625022,
+      "leakage_mean": 442.2301797460432,
+      "autonomy_rate_clean_mean": 0.7487634262283627
+    },
+    {
+      "version": "0.3",
+      "label": "v0.3 agent scales base",
+      "escalation_rate_clean_mean": 0.2471615941465355,
+      "leakage_mean": 370.57401782480724,
+      "autonomy_rate_clean_mean": 0.7373534832780774
+    }
+  ],
+  "notes": {
+    "v0.1": "Request-level haircuts only (deviation, burn, frequency, pacing, novelty).",
+    "v0.2": "All eight factors multiply capacity on every transaction.",
+    "v0.3": "Stability, concentration (portfolio max-share), and history scale base capacity once after burn-in; request-level factors still haircut per request.",
+    "figures_source": "evaluate.py \u2014 not the HTML demo (JS bands diverge after v0.3).",
+    "slowdrain": "adverse_low_and_slow uses uniform(0.55, 0.65)\u00d7ceiling."
+  }
+}
